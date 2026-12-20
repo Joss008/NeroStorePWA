@@ -9,18 +9,13 @@ const nextConfig = {
       { protocol: "https", hostname: "**" },
     ],
   },
-  async redirects() {
+  async rewrites() {
     return [
       {
         source: "/",
         destination: "/admin",
         basePath: false,
-        permanent: false,
       },
-    ];
-  },
-  async rewrites() {
-    return [
       {
         source: "/sw.js",
         destination: "/_next/static/sw.js",
