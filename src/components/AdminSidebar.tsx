@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { adminLogout } from "@/lib/admin";
 import { catalogProductsUrl } from "@/lib/catalog";
+import BrandLogo from "@/components/BrandLogo";
 
 const navItems = [
   { path: "/dashboard", label: "Dashboard" },
@@ -52,10 +53,11 @@ export default function AdminSidebar({ mobileOpen = false, onClose }: Props) {
     <>
       <Link
         href="/dashboard"
+        aria-label="NeroStore Admin"
         className="mb-6 sm:mb-8 flex items-center gap-2 group"
         onClick={onClose}
       >
-        <img src="/admin/logo.png" alt="PWA Blox" className="h-[67px] w-auto" />
+        <BrandLogo className="h-12 w-36" />
       </Link>
 
       <nav className="space-y-1.5 flex-1">

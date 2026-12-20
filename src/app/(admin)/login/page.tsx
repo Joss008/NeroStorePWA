@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { adminLogin, isAdminAuthenticated } from "@/lib/admin";
+import BrandLogo from "@/components/BrandLogo";
 import Link from "next/link";
 
 export default function LoginPage() {
@@ -40,12 +41,8 @@ export default function LoginPage() {
     <div className="min-h-screen flex items-center justify-center p-4 sm:p-6">
       <div className="max-w-md w-full">
         <div className="flex justify-center mb-7">
-          <Link href="/dashboard" className="inline-flex items-center gap-2 group">
-            <img
-              src="/admin/logo.png"
-              alt="PWA Blox"
-              className="h-[74px] w-auto drop-shadow-[0_10px_24px_rgba(239,68,68,0.28)] transition-transform duration-300 group-hover:scale-[1.03]"
-            />
+          <Link href="/dashboard" aria-label="NeroStore Admin" className="inline-flex items-center gap-2 group">
+            <BrandLogo className="h-14 w-40 sm:h-16 sm:w-44 drop-shadow-[0_10px_24px_rgba(239,68,68,0.28)] transition-transform duration-300 group-hover:scale-[1.03]" />
           </Link>
         </div>
 
