@@ -12,11 +12,6 @@ const nextConfig = {
   async rewrites() {
     return [
       {
-        source: "/",
-        destination: "/admin",
-        basePath: false,
-      },
-      {
         source: "/sw.js",
         destination: "/_next/static/sw.js",
       },
