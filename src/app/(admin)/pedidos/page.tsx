@@ -87,11 +87,11 @@ export default function PedidosPage() {
 
   return (
     <div className="animate-fade-in-up">
-      <div className="flex items-center gap-4 mb-7">
-        <div className="w-12 h-12 liquid-glass-ruby rounded-2xl flex items-center justify-center text-accent-light shrink-0">
+      <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-7">
+        <div className="w-10 h-10 sm:w-12 sm:h-12 liquid-glass-ruby rounded-2xl flex items-center justify-center text-accent-light shrink-0">
           <svg
-            width="22"
-            height="22"
+            width="20"
+            height="20"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -106,18 +106,18 @@ export default function PedidosPage() {
           </svg>
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-white font-heading">Pedidos</h1>
-          <p className="text-sm text-white/55">Gestiona los pedidos de los clientes</p>
+          <h1 className="text-xl sm:text-2xl font-bold text-white font-heading">Pedidos</h1>
+          <p className="hidden sm:block text-sm text-white/55">Gestiona los pedidos de los clientes</p>
         </div>
       </div>
 
-      <div className="liquid-glass rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3.5 mb-6">
-        <div className="flex flex-wrap gap-2">
+      <div className="liquid-glass rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-3.5 mb-5 sm:mb-6">
+        <div className="flex flex-nowrap sm:flex-wrap overflow-x-auto scrollbar-hide gap-1.5 sm:gap-2 pb-0.5 sm:pb-0">
           {STATUSES.map((s) => (
             <button
               key={s}
               onClick={() => setFilter(s)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold tabular-nums transition-all ${
+              className={`px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold tabular-nums whitespace-nowrap shrink-0 transition-all ${
                 filter === s
                   ? "btn-liquid-primary"
                   : "liquid-pill text-white/70 hover:text-white"
@@ -234,21 +234,22 @@ function OrderRow({ order, expanded, onToggle, onStatusChange, onOpenReceipt }: 
   return (
     <div className="liquid-glass liquid-glass-interactive rounded-2xl overflow-hidden">
       <div
-        className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 sm:px-5 py-3.5 sm:py-4 cursor-pointer hover:bg-white/[0.03] transition-colors"
+        className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 px-3.5 sm:px-5 py-3 sm:py-4 cursor-pointer hover:bg-white/[0.03] transition-colors"
         onClick={onToggle}
       >
-        <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-          <span className="font-mono font-bold text-accent-light text-sm whitespace-nowrap px-2.5 py-1 rounded-lg bg-accent/10 border border-accent/25">
+        <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
+          <span className="font-mono font-bold text-accent-light text-xs sm:text-sm whitespace-nowrap px-2 sm:px-2.5 py-1 rounded-lg bg-accent/10 border border-accent/25">
             {order.code}
           </span>
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <p className="font-semibold text-white text-sm truncate">{order.user.name}</p>
-            <p className="text-xs text-white/50 truncate tabular-nums">
+            <p className="text-[11px] sm:text-xs text-white/50 truncate tabular-nums">
               {order.user.countryFlag || ""} {order.user.countryCode || ""} {order.user.phone}
             </p>
           </div>
+          <span className="sm:hidden text-white/45 text-xs shrink-0">{expanded ? "▲" : "▼"}</span>
         </div>
-        <div className="flex items-center gap-2.5 sm:gap-3.5 flex-wrap">
+        <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-3.5 flex-wrap pt-2 sm:pt-0 border-t border-white/10 sm:border-t-0">
           <div className="text-right hidden sm:block">
             <p className="text-xs text-white/55 tabular-nums">{order.items.length} items</p>
             <p className="text-xs text-white/45">{formatOrderDate(order.createdAt)}</p>
@@ -269,7 +270,9 @@ function OrderRow({ order, expanded, onToggle, onStatusChange, onOpenReceipt }: 
             <option value="delivered">Entregado</option>
             <option value="cancelled">Cancelado</option>
           </select>
-          <span className="text-white/45 text-xs w-5 text-center">{expanded ? "▲" : "▼"}</span>
+          <span className="hidden sm:inline text-white/45 text-xs w-5 text-center">
+            {expanded ? "▲" : "▼"}
+          </span>
         </div>
       </div>
 

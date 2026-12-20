@@ -33,9 +33,9 @@ async function syncToApi(custom: Product[], hidden: string[]) {
     "/api/products",
     "http://localhost:3000/api/products",
     "http://localhost:3001/admin/api/products",
-    "http://localhost:3002/admin/api/products",
     "http://localhost:4000/api/products",
   ];
+  let synced = false;
   for (const ep of endpoints) {
     try {
       const res = await fetch(ep, {
@@ -43,10 +43,16 @@ async function syncToApi(custom: Product[], hidden: string[]) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ custom, hidden }),
       });
-      if (res.ok) break;
+      if (res.ok) {
+        synced = true;
+        break;
+      }
     } catch {
       // try next endpoint
     }
+  }
+  if (!synced) {
+    console.warn("[BLOX] syncToApi: no se pudo guardar el catálogo en ningún endpoint");
   }
 }
 
@@ -184,7 +190,6 @@ export function useMergedProducts(staticProducts: Product[]) {
           "/api/products",
           "http://localhost:3000/api/products",
           "http://localhost:3001/admin/api/products",
-          "http://localhost:3002/admin/api/products",
           "http://localhost:4000/api/products",
         ];
         for (const ep of endpoints) {

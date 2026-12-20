@@ -69,5 +69,6 @@ export async function saveRemotePaymentMethods(methods: PaymentMethod[]): Promis
       // probar siguiente
     }
   }
+  console.warn("[BLOX] saveRemotePaymentMethods: no se pudo guardar en ningún endpoint");
   return false;
 }

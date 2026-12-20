@@ -65,10 +65,16 @@ export default function MediosPagoPage() {
     };
   }, []);
 
-  async function persist(next: PaymentMethod[]) {
+  async function persist(next: PaymentMethod[]): Promise<boolean> {
     setMethods(next);
     writeStoredPaymentMethods(next);
-    await saveRemotePaymentMethods(next);
+    const ok = await saveRemotePaymentMethods(next);
+    if (!ok) {
+      setError(
+        "No se pudo guardar en el servidor. Se guardó localmente y se reintentará al recargar."
+      );
+    }
+    return ok;
   }
 
   function handleFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
@@ -128,10 +134,10 @@ export default function MediosPagoPage() {
       const next = form.id
         ? methods.map((m) => (m.id === form.id ? entry : m))
         : [...methods, entry];
-      await persist(next);
+      const ok = await persist(next);
       setForm(emptyForm);
       setShowForm(false);
-      setError("");
+      if (ok) setError("");
     } finally {
       setSaving(false);
     }
@@ -149,12 +155,12 @@ export default function MediosPagoPage() {
 
   return (
     <div className="animate-fade-in-up">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
-        <div className="flex items-center gap-4">
-          <div className="w-12 h-12 liquid-glass-ruby rounded-2xl flex items-center justify-center text-accent-light shrink-0">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-5 sm:mb-7">
+        <div className="flex items-center gap-3 sm:gap-4">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 liquid-glass-ruby rounded-2xl flex items-center justify-center text-accent-light shrink-0">
             <svg
-              width="22"
-              height="22"
+              width="20"
+              height="20"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -169,8 +175,8 @@ export default function MediosPagoPage() {
             </svg>
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-white font-heading">Medios de Pago</h1>
-            <p className="text-sm text-white/55">
+            <h1 className="text-xl sm:text-2xl font-bold text-white font-heading">Medios de Pago</h1>
+            <p className="hidden sm:block text-sm text-white/55">
               Configura los métodos que verán tus clientes al hacer el pedido
             </p>
           </div>
@@ -184,8 +190,8 @@ export default function MediosPagoPage() {
           }}
           className={
             showForm
-              ? "liquid-pill text-white/85 hover:text-white px-5 py-2.5 rounded-full font-semibold text-sm self-start sm:self-auto"
-              : "btn-liquid-primary px-5 py-2.5 text-sm self-start sm:self-auto"
+              ? "liquid-pill text-white/85 hover:text-white px-4 sm:px-5 py-2.5 rounded-full font-semibold text-xs sm:text-sm w-full sm:w-auto"
+              : "btn-liquid-primary px-4 sm:px-5 py-2.5 text-xs sm:text-sm w-full sm:w-auto"
           }
         >
           {showForm ? "Cerrar formulario" : "+ Agregar medio de pago"}
@@ -419,7 +425,7 @@ export default function MediosPagoPage() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 flex-shrink-0">
+              <div className="flex items-center justify-end gap-2 flex-shrink-0 pt-2 sm:pt-0 border-t border-white/10 sm:border-t-0">
                 <button
                   onClick={() => handleToggle(m)}
                   className="liquid-pill text-xs text-white/75 hover:text-white px-3.5 py-1.5 rounded-full font-medium"

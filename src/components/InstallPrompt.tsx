@@ -51,7 +51,7 @@ export default function InstallPrompt() {
   if (!showPrompt || dismissed) return null;
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 sm:w-84 z-50 animate-fade-in-up">
+    <div className="fixed bottom-24 left-3.5 right-3.5 sm:left-auto sm:right-6 sm:bottom-6 sm:w-84 z-40 animate-fade-in-up">
       <div className="liquid-glass-elevated rounded-3xl p-4 sm:p-5">
         <div className="flex items-start gap-3.5 mb-4">
           <div className="w-11 h-11 rounded-2xl liquid-glass-ruby flex items-center justify-center flex-shrink-0 text-accent-light">

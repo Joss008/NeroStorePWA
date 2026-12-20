@@ -196,30 +196,30 @@ export default function DashboardPage() {
   return (
     <div className="space-y-4 sm:space-y-6 animate-fade-in-up">
       {/* HEADER CON ACCESOS RÁPIDOS */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
-          <div className="w-12 h-12 liquid-glass-ruby rounded-2xl flex items-center justify-center flex-shrink-0 text-accent-light">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+        <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 liquid-glass-ruby rounded-2xl flex items-center justify-center flex-shrink-0 text-accent-light">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <line x1="18" y1="20" x2="18" y2="10" />
               <line x1="12" y1="20" x2="12" y2="4" />
               <line x1="6" y1="20" x2="6" y2="14" />
             </svg>
           </div>
           <div className="min-w-0">
-            <h1 className="text-xl sm:text-2xl font-bold text-white font-heading">Dashboard</h1>
-            <p className="text-xs sm:text-sm text-white/55">Resumen de la actividad reciente</p>
+            <h1 className="text-lg sm:text-2xl font-bold text-white font-heading">Dashboard</h1>
+            <p className="hidden sm:block text-xs sm:text-sm text-white/55">Resumen de la actividad reciente</p>
           </div>
         </div>
-        <div className="flex items-center gap-2.5 flex-shrink-0">
+        <div className="flex items-center gap-2 sm:gap-2.5 flex-shrink-0 w-full sm:w-auto">
           <Link
             href="/pedidos"
-            className="liquid-pill px-4 py-2 rounded-full text-xs font-semibold text-white/85 hover:text-white"
+            className="flex-1 sm:flex-none text-center liquid-pill px-4 py-2 rounded-full text-xs font-semibold text-white/85 hover:text-white"
           >
             Ver pedidos
           </Link>
           <Link
             href="/productos"
-            className="btn-liquid-primary px-4 py-2 text-xs"
+            className="flex-1 sm:flex-none text-center btn-liquid-primary px-4 py-2 text-xs"
           >
             + Nuevo producto
           </Link>
@@ -227,23 +227,23 @@ export default function DashboardPage() {
       </div>
 
       {/* FILA DE KPIs */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
         {cards.map((c) => (
           <div
             key={c.label}
-            className="liquid-glass liquid-glass-interactive rounded-2xl p-4"
+            className="liquid-glass liquid-glass-interactive rounded-2xl p-3 sm:p-4"
           >
             <div className="flex items-start justify-between gap-2">
               <p className="text-[10px] sm:text-[11px] text-white/55 uppercase tracking-wider font-medium leading-tight">
                 {c.label}
               </p>
               <span
-                className={`w-8 h-8 rounded-xl border backdrop-blur-md flex items-center justify-center flex-shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] ${c.tint}`}
+                className={`w-7 h-7 sm:w-8 sm:h-8 rounded-xl border backdrop-blur-md flex items-center justify-center flex-shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] ${c.tint}`}
               >
                 {c.icon}
               </span>
             </div>
-            <p className="text-2xl sm:text-3xl font-bold text-white mt-2.5 tabular-nums font-heading">
+            <p className="text-xl sm:text-3xl font-bold text-white mt-2 sm:mt-2.5 tabular-nums font-heading">
               {c.value}
             </p>
           </div>

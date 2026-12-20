@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import AdminDock from "@/components/Dock";
+import MobileWheelNav from "@/components/MobileWheelNav";
 import { isAdminAuthenticated } from "@/lib/admin";
 import { catalogProductsUrl } from "@/lib/catalog";
 
@@ -39,16 +40,16 @@ export default function AdminGroupLayout({ children }: { children: React.ReactNo
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="sticky top-0 z-40 pt-3 px-3 sm:px-6 pl-16 sm:pl-20 md:pl-24 pointer-events-none">
-        <div className="pointer-events-auto liquid-glass-elevated rounded-full h-13 sm:h-14 px-3.5 sm:px-5 max-w-5xl mx-auto w-full flex items-center justify-between gap-3">
-          <Link href="/dashboard" className="flex items-center gap-2.5 group">
-            <span className="w-8 h-8 rounded-full btn-liquid-primary flex items-center justify-center text-white font-bold text-xs tracking-tight shrink-0">
+      <header className="sticky top-0 z-40 pt-2.5 sm:pt-3 px-3 sm:px-6 md:pl-24 pointer-events-none">
+        <div className="pointer-events-auto liquid-glass-elevated rounded-full h-12 sm:h-14 px-3.5 sm:px-5 max-w-5xl mx-auto w-full flex items-center justify-between gap-3">
+          <Link href="/dashboard" className="flex items-center gap-2 sm:gap-2.5 group">
+            <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full btn-liquid-primary flex items-center justify-center text-white font-bold text-[11px] sm:text-xs tracking-tight shrink-0">
               BF
             </span>
             <span className="text-sm sm:text-base font-bold text-white font-heading tracking-tight">
               PWA Blox
             </span>
-            <span className="hidden xs:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.07] border border-white/15 text-[10px] font-medium text-white/70">
+            <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.07] border border-white/15 text-[10px] font-medium text-white/70">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               Admin
             </span>
@@ -58,7 +59,7 @@ export default function AdminGroupLayout({ children }: { children: React.ReactNo
             href={catalogProductsUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="liquid-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-white/80 hover:text-white text-xs font-medium"
+            className="liquid-pill inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-white/80 hover:text-white text-[11px] sm:text-xs font-medium"
           >
             <span>Catálogo</span>
             <svg
@@ -79,10 +80,11 @@ export default function AdminGroupLayout({ children }: { children: React.ReactNo
         </div>
       </header>
 
-      <main className="flex-1 p-4 sm:p-6 md:p-8 pt-5 sm:pt-6 pb-10 pl-16 sm:pl-20 md:pl-24 max-w-5xl mx-auto w-full">
+      <main className="flex-1 p-3.5 sm:p-6 md:p-8 pt-4 sm:pt-6 pb-24 md:pb-10 md:pl-24 max-w-5xl mx-auto w-full">
         {children}
       </main>
       <AdminDock />
+      <MobileWheelNav />
     </div>
   );
 }

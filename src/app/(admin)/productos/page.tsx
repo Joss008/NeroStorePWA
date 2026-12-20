@@ -519,7 +519,7 @@ export default function ProductosPage() {
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 flex-shrink-0" onClick={stop}>
+        <div className="flex items-center justify-between sm:justify-end gap-1.5 flex-shrink-0 w-full sm:w-auto pt-2 sm:pt-0 border-t border-white/10 sm:border-t-0" onClick={stop}>
           <button
             onClick={() => handleQuickToggleStock(p)}
             className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold backdrop-blur-md transition-all ${
@@ -582,25 +582,25 @@ export default function ProductosPage() {
       )}
 
       {/* HEADER PRINCIPAL */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-1 sm:pb-2">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-glass-ruby text-accent-light text-xs font-medium mb-2">
+          <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-glass-ruby text-accent-light text-xs font-medium mb-2">
             <span className="w-1.5 h-1.5 rounded-full bg-accent-light animate-pulse" />
             Catálogo en Tiempo Real
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight font-heading">
+          <h1 className="text-xl sm:text-3xl font-bold text-white tracking-tight font-heading">
             Gestión de Productos
           </h1>
-          <p className="text-xs sm:text-sm text-white/55 mt-0.5">
+          <p className="hidden sm:block text-xs sm:text-sm text-white/55 mt-0.5">
             Crea, edita y cambia el stock de tus ítems. Los cambios se sincronizan en vivo con el catálogo público.
           </p>
         </div>
 
         <button
           onClick={openCreate}
-          className="btn-liquid-primary px-5 py-2.5 text-xs sm:text-sm flex-shrink-0"
+          className="btn-liquid-primary px-4 sm:px-5 py-2.5 text-xs sm:text-sm flex-shrink-0 w-full sm:w-auto"
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <line x1="12" y1="5" x2="12" y2="19" />
             <line x1="5" y1="12" x2="19" y2="12" />
           </svg>
@@ -609,62 +609,62 @@ export default function ProductosPage() {
       </div>
 
       {/* TARJETAS DE MÉTRICAS RÁPIDAS */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="liquid-glass liquid-glass-interactive rounded-2xl p-4 flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-white/[0.08] border border-white/15 backdrop-blur-md flex items-center justify-center text-white/80 flex-shrink-0">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+        <div className="liquid-glass liquid-glass-interactive rounded-2xl p-3 sm:p-4 flex items-center gap-3 sm:gap-3.5">
+          <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-white/[0.08] border border-white/15 backdrop-blur-md flex items-center justify-center text-white/80 flex-shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
               <path d="M3.3 7 12 12l8.7-5M12 22V12" />
             </svg>
           </div>
-          <div>
-            <p className="text-white/55 text-[11px] uppercase tracking-wider font-medium">Total Productos</p>
-            <p className="text-xl sm:text-2xl font-bold text-white mt-0.5 tabular-nums font-heading">{stats.total}</p>
+          <div className="min-w-0">
+            <p className="text-white/55 text-[10px] sm:text-[11px] uppercase tracking-wider font-medium truncate">Total</p>
+            <p className="text-lg sm:text-2xl font-bold text-white mt-0.5 tabular-nums font-heading">{stats.total}</p>
           </div>
         </div>
 
-        <div className="liquid-glass liquid-glass-interactive rounded-2xl p-4 flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 backdrop-blur-md flex items-center justify-center flex-shrink-0">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+        <div className="liquid-glass liquid-glass-interactive rounded-2xl p-3 sm:p-4 flex items-center gap-3 sm:gap-3.5">
+          <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 backdrop-blur-md flex items-center justify-center flex-shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
               <polyline points="20 6 9 17 4 12" />
             </svg>
           </div>
-          <div>
-            <p className="text-emerald-300/80 text-[11px] uppercase tracking-wider font-medium">En Stock</p>
-            <p className="text-xl sm:text-2xl font-bold text-white mt-0.5 tabular-nums font-heading">{stats.activos}</p>
+          <div className="min-w-0">
+            <p className="text-emerald-300/80 text-[10px] sm:text-[11px] uppercase tracking-wider font-medium truncate">En Stock</p>
+            <p className="text-lg sm:text-2xl font-bold text-white mt-0.5 tabular-nums font-heading">{stats.activos}</p>
           </div>
         </div>
 
-        <div className="liquid-glass liquid-glass-interactive rounded-2xl p-4 flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-300 backdrop-blur-md flex items-center justify-center flex-shrink-0">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+        <div className="liquid-glass liquid-glass-interactive rounded-2xl p-3 sm:p-4 flex items-center gap-3 sm:gap-3.5">
+          <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-300 backdrop-blur-md flex items-center justify-center flex-shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="12" cy="12" r="9" />
               <line x1="15" y1="9" x2="9" y2="15" />
               <line x1="9" y1="9" x2="15" y2="15" />
             </svg>
           </div>
-          <div>
-            <p className="text-rose-300/80 text-[11px] uppercase tracking-wider font-medium">Agotados</p>
-            <p className="text-xl sm:text-2xl font-bold text-white mt-0.5 tabular-nums font-heading">{stats.agotados}</p>
+          <div className="min-w-0">
+            <p className="text-rose-300/80 text-[10px] sm:text-[11px] uppercase tracking-wider font-medium truncate">Agotados</p>
+            <p className="text-lg sm:text-2xl font-bold text-white mt-0.5 tabular-nums font-heading">{stats.agotados}</p>
           </div>
         </div>
 
-        <div className="liquid-glass liquid-glass-interactive rounded-2xl p-4 flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-amber-400/15 border border-amber-400/30 text-amber-300 backdrop-blur-md flex items-center justify-center flex-shrink-0">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+        <div className="liquid-glass liquid-glass-interactive rounded-2xl p-3 sm:p-4 flex items-center gap-3 sm:gap-3.5">
+          <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-amber-400/15 border border-amber-400/30 text-amber-300 backdrop-blur-md flex items-center justify-center flex-shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
               <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
             </svg>
           </div>
-          <div>
-            <p className="text-amber-300/80 text-[11px] uppercase tracking-wider font-medium">Destacados</p>
-            <p className="text-xl sm:text-2xl font-bold text-white mt-0.5 tabular-nums font-heading">{stats.destacados}</p>
+          <div className="min-w-0">
+            <p className="text-amber-300/80 text-[10px] sm:text-[11px] uppercase tracking-wider font-medium truncate">Destacados</p>
+            <p className="text-lg sm:text-2xl font-bold text-white mt-0.5 tabular-nums font-heading">{stats.destacados}</p>
           </div>
         </div>
       </div>
 
       {/* BARRA DE BÚSQUEDA Y FILTROS INTELIGENTES */}
-      <div className="liquid-glass rounded-2xl p-4 space-y-3.5">
-        <div className="flex flex-col md:flex-row gap-3">
+      <div className="liquid-glass rounded-2xl p-3 sm:p-4 space-y-3">
+        <div className="flex flex-col md:flex-row gap-2.5 sm:gap-3">
           {/* Input de Búsqueda */}
           <div className="relative flex-1">
             <svg
@@ -714,12 +714,12 @@ export default function ProductosPage() {
         </div>
 
         {/* Píldoras de Filtro Rápido por Estado */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
-          <div className="flex flex-wrap items-center gap-1.5 text-xs">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-white/10">
+          <div className="flex flex-nowrap sm:flex-wrap overflow-x-auto scrollbar-hide items-center gap-1.5 text-xs pb-0.5 sm:pb-0">
             <span className="text-white/50 text-[11px] mr-1 hidden sm:inline">Filtrar:</span>
             <button
               onClick={() => setStatusFilter("todos")}
-              className={`px-3.5 py-1 rounded-full font-medium transition-all tabular-nums ${
+              className={`px-3.5 py-1 rounded-full font-medium whitespace-nowrap shrink-0 transition-all tabular-nums ${
                 statusFilter === "todos"
                   ? "bg-white text-black font-semibold shadow-[0_6px_18px_rgba(255,255,255,0.22)]"
                   : "liquid-pill text-white/70 hover:text-white"
@@ -729,7 +729,7 @@ export default function ProductosPage() {
             </button>
             <button
               onClick={() => setStatusFilter("activos")}
-              className={`px-3.5 py-1 rounded-full font-medium transition-all flex items-center gap-1.5 tabular-nums ${
+              className={`px-3.5 py-1 rounded-full font-medium whitespace-nowrap shrink-0 transition-all flex items-center gap-1.5 tabular-nums ${
                 statusFilter === "activos"
                   ? "bg-emerald-400 text-black font-semibold shadow-[0_6px_18px_rgba(52,211,153,0.3)]"
                   : "liquid-pill text-emerald-300/90 hover:text-emerald-200"
@@ -740,7 +740,7 @@ export default function ProductosPage() {
             </button>
             <button
               onClick={() => setStatusFilter("agotados")}
-              className={`px-3.5 py-1 rounded-full font-medium transition-all flex items-center gap-1.5 tabular-nums ${
+              className={`px-3.5 py-1 rounded-full font-medium whitespace-nowrap shrink-0 transition-all flex items-center gap-1.5 tabular-nums ${
                 statusFilter === "agotados"
                   ? "btn-liquid-primary"
                   : "liquid-pill text-rose-300/90 hover:text-rose-200"
@@ -751,7 +751,7 @@ export default function ProductosPage() {
             </button>
             <button
               onClick={() => setStatusFilter("destacados")}
-              className={`px-3.5 py-1 rounded-full font-medium transition-all flex items-center gap-1.5 tabular-nums ${
+              className={`px-3.5 py-1 rounded-full font-medium whitespace-nowrap shrink-0 transition-all flex items-center gap-1.5 tabular-nums ${
                 statusFilter === "destacados"
                   ? "bg-amber-400 text-black font-semibold shadow-[0_6px_18px_rgba(251,191,36,0.3)]"
                   : "liquid-pill text-amber-300/90 hover:text-amber-200"
@@ -761,7 +761,7 @@ export default function ProductosPage() {
             </button>
           </div>
 
-          <p className="text-[11px] text-white/50 tabular-nums">
+          <p className="text-[11px] text-white/50 tabular-nums hidden sm:block">
             Mostrando <span className="text-white font-semibold">{filtered.length}</span> resultados
           </p>
         </div>
@@ -828,39 +828,42 @@ export default function ProductosPage() {
               </div>
 
               {/* Pestañas de Navegación del Formulario */}
-              <div className="flex flex-wrap items-center gap-2 mt-4">
+              <div className="flex flex-nowrap sm:flex-wrap overflow-x-auto scrollbar-hide items-center gap-1.5 sm:gap-2 mt-4 pb-0.5 sm:pb-0">
                 <button
                   type="button"
                   onClick={() => setActiveTab("general")}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${
+                  className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
                     activeTab === "general"
                       ? "btn-liquid-primary"
                       : "liquid-pill text-white/70 hover:text-white"
                   }`}
                 >
-                  1. Información General
+                  <span className="sm:hidden">1. General</span>
+                  <span className="hidden sm:inline">1. Información General</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab("precios")}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${
+                  className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
                     activeTab === "precios"
                       ? "btn-liquid-primary"
                       : "liquid-pill text-white/70 hover:text-white"
                   }`}
                 >
-                  2. Precios & Ofertas
+                  <span className="sm:hidden">2. Precios</span>
+                  <span className="hidden sm:inline">2. Precios & Ofertas</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab("multimedia")}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${
+                  className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
                     activeTab === "multimedia"
                       ? "btn-liquid-primary"
                       : "liquid-pill text-white/70 hover:text-white"
                   }`}
                 >
-                  3. Imagen & Opciones
+                  <span className="sm:hidden">3. Imagen</span>
+                  <span className="hidden sm:inline">3. Imagen & Opciones</span>
                 </button>
               </div>
             </div>
@@ -1259,7 +1262,7 @@ export default function ProductosPage() {
                 </div>
 
                 {/* COLUMNA DERECHA: LIVE CARD PREVIEW EN TIEMPO REAL (5 cols) */}
-                <div className="lg:col-span-5 liquid-glass-well rounded-2xl p-4 flex flex-col justify-between space-y-4">
+                <div className="hidden lg:flex lg:col-span-5 liquid-glass-well rounded-2xl p-4 flex-col justify-between space-y-4">
                   <div>
                     <div className="flex items-center justify-between mb-3">
                       <span className="text-[10px] font-bold text-accent-light uppercase tracking-wider flex items-center gap-1.5">
@@ -1428,7 +1431,7 @@ function Modal({
       <div className="absolute inset-0 modal-overlay animate-fade-in-up" onClick={onClose} />
       <div
         className={`relative liquid-glass-elevated rounded-3xl ${
-          small ? "w-full max-w-sm p-6" : "w-full max-w-4xl p-6 sm:p-7 max-h-[92vh] overflow-y-auto"
+          small ? "w-full max-w-sm p-5 sm:p-6" : "w-full max-w-4xl p-4 sm:p-7 max-h-[90vh] overflow-y-auto"
         } animate-scale-in`}
         onClick={(e) => e.stopPropagation()}
       >

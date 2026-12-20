@@ -34,7 +34,9 @@ BLOX/
 
 ## Cómo alimenta al catálogo
 
-Esta PWA escribe en `localStorage` con las mismas claves que lee `page_blox`:
+**Supabase es la fuente de verdad** (tablas `orders`, `catalog_state`, `payment_methods` — ver `../supabase/schema.sql`). Todas las API routes de esta PWA usan la secret key solo en server.
+
+Además, esta PWA escribe en `localStorage` con las mismas claves que lee `page_blox` (caché + sync al instante):
 
 | Key                  | Acción                                  |
 | -------------------- | --------------------------------------- |
@@ -58,9 +60,12 @@ Configura la URL del catálogo público en el sidebar → `NEXT_PUBLIC_CATALOG_U
 ## Comandos
 
 ```bash
-npm install
+# Desarrollo (recomendado): desde la raíz del repo BLOX/
+npm run dev          # page + PWA + proxy → http://localhost:4000/admin
+
+# Solo esta app
+cd PWA-Blox && npm run dev   # http://localhost:3001/admin (PWA desactivada en dev)
 npm run icons        # Regenera iconos PWA manualmente
-npm run dev          # Modo desarrollo (PWA desactivado)
 npm run build        # Build de producción (genera iconos + SW)
 npm run start        # Servidor producción
 ```
@@ -83,7 +88,7 @@ Edita `public/manifest.json` y `next.config.mjs` para cambiar nombre/colores del
 
 ## Producción (próximos pasos)
 
-1. Backend real (NestJS + MongoDB o similar) — actualmente todo está en `localStorage`
+1. ~~Backend real~~ — ya existe: **Supabase** (orders, catalog_state, payment_methods). `localStorage` queda como caché.
 2. HTTPS obligatorio — los service workers requieren HTTPS (localhost funciona)
 3. Backend real para auth admin (la contraseña actual está en `NEXT_PUBLIC_ADMIN_PASSWORD`, visible en el bundle)
 4. Notificaciones push (opcional) — el plugin soporta FCM

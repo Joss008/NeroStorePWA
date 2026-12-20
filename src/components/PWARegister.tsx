@@ -6,7 +6,16 @@ export default function PWARegister() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (!("serviceWorker" in navigator)) return;
-    if (process.env.NODE_ENV !== "production") return;
+
+    if (process.env.NODE_ENV !== "production") {
+      // En dev, limpiar cualquier service worker viejo registrado en este origen
+      // (evita el error "non-precached-url" de workbox con SWs de builds anteriores).
+      navigator.serviceWorker
+        .getRegistrations()
+        .then((regs) => regs.forEach((reg) => reg.unregister()))
+        .catch(() => {});
+      return;
+    }
 
     const onLoad = () => {
       navigator.serviceWorker

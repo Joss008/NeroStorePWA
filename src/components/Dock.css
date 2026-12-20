@@ -234,25 +234,8 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 767px) {
   .dock--left {
-    left: 6px;
-    padding: 9px 6px;
-    gap: 5px;
-    border-radius: 20px;
-  }
-
-  .dock-item {
-    width: 40px;
-    height: 40px;
-  }
-
-  .dock-face svg {
-    width: 19px;
-    height: 19px;
-  }
-
-  .dock-label {
     display: none;
   }
 }
