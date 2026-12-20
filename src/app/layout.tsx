@@ -1,7 +1,21 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, Space_Grotesk } from "next/font/google";
 import PWARegister from "@/components/PWARegister";
 import InstallPrompt from "@/components/InstallPrompt";
+import LiquidBackdrop from "@/components/LiquidBackdrop";
 import "./globals.css";
+
+const inter = Inter({
+  variable: "--font-body",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-display",
+  subsets: ["latin"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "PWA Blox | Panel de Administración",
@@ -33,17 +47,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ef4444",
+  themeColor: "#060609",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
   viewportFit: "cover",
-}
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es">
+    <html lang="es" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <head>
         <link rel="icon" href="/admin/icons/favicon-32x32.png" sizes="32x32" type="image/png" />
         <link rel="apple-touch-icon" href="/admin/icons/apple-touch-icon.png" />
@@ -52,12 +66,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="PWA Blox Admin" />
         <meta name="application-name" content="PWA Blox Admin" />
-        <meta name="theme-color" content="#ef4444" />
-        <meta name="msapplication-TileColor" content="#ef4444" />
+        <meta name="theme-color" content="#060609" />
+        <meta name="msapplication-TileColor" content="#060609" />
         <meta name="msapplication-tap-highlight" content="no" />
       </head>
-      <body>
-        {children}
+      <body className="relative min-h-screen">
+        <LiquidBackdrop />
+        <div className="relative z-10 min-h-screen">{children}</div>
         <PWARegister />
         <InstallPrompt />
       </body>

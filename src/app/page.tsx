@@ -16,8 +16,11 @@ export default function AdminIndex() {
   }, [router]);
 
   return (
-    <div className="min-h-screen bg-scene-950 flex items-center justify-center">
-      <div className="text-white/40 text-sm">Cargando panel...</div>
+    <div className="min-h-screen flex items-center justify-center p-4">
+      <div className="liquid-glass-elevated rounded-full px-6 py-3 flex items-center gap-3 animate-fade-in-up">
+        <span className="w-2 h-2 rounded-full bg-accent animate-ping" />
+        <span className="text-white/75 text-sm font-medium">Cargando panel...</span>
+      </div>
     </div>
   );
 }

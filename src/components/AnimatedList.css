@@ -13,8 +13,8 @@
   padding: 6px;
   background: var(--al-frame);
   box-shadow: var(--al-frame-shadow);
-  -webkit-backdrop-filter: blur(20px) saturate(1.6);
-  backdrop-filter: blur(20px) saturate(1.6);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  backdrop-filter: blur(26px) saturate(190%);
 }
 
 .animated-list:has(> .animated-list__viewport:focus-visible) {
@@ -87,6 +87,8 @@
   border-radius: var(--al-radius);
   background: var(--al-tile);
   box-shadow: var(--al-tile-shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(175%);
+  backdrop-filter: blur(16px) saturate(175%);
   color: var(--al-ink);
   cursor: pointer;
   user-select: none;

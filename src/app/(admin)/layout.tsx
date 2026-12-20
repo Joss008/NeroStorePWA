@@ -28,38 +28,60 @@ export default function AdminGroupLayout({ children }: { children: React.ReactNo
 
   if (auth === null || auth === false) {
     return (
-      <div className="min-h-screen bg-scene-950 flex items-center justify-center">
-        <div className="text-white/40 text-sm">Verificando acceso...</div>
+      <div className="min-h-screen flex items-center justify-center p-4">
+        <div className="liquid-glass-elevated rounded-full px-6 py-3 flex items-center gap-3 animate-fade-in-up">
+          <span className="w-2 h-2 rounded-full bg-accent animate-ping" />
+          <span className="text-white/75 text-sm font-medium">Verificando acceso...</span>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-scene-950 bg-grid flex flex-col">
-      <header className="sticky top-0 z-40 bg-scene-900/90 backdrop-blur-xl border-b border-white/5">
-        <div className="flex items-center justify-between px-4 sm:px-6 h-14 max-w-5xl mx-auto w-full">
-          <Link href="/dashboard" className="flex items-center gap-2">
-            <span className="w-7 h-7 rounded-lg bg-accent flex items-center justify-center text-white font-bold text-xs glow-red">
+    <div className="min-h-screen flex flex-col">
+      <header className="sticky top-0 z-40 pt-3 px-3 sm:px-6 pl-16 sm:pl-20 md:pl-24 pointer-events-none">
+        <div className="pointer-events-auto liquid-glass-elevated rounded-full h-13 sm:h-14 px-3.5 sm:px-5 max-w-5xl mx-auto w-full flex items-center justify-between gap-3">
+          <Link href="/dashboard" className="flex items-center gap-2.5 group">
+            <span className="w-8 h-8 rounded-full btn-liquid-primary flex items-center justify-center text-white font-bold text-xs tracking-tight shrink-0">
               BF
             </span>
-            <span
-              className="text-sm font-bold text-white"
-              style={{ fontFamily: "var(--font-cormorant)" }}
-            >
+            <span className="text-sm sm:text-base font-bold text-white font-heading tracking-tight">
               PWA Blox
             </span>
+            <span className="hidden xs:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.07] border border-white/15 text-[10px] font-medium text-white/70">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              Admin
+            </span>
           </Link>
+
           <a
             href={catalogProductsUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-white/40 hover:text-white text-xs"
+            className="liquid-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-white/80 hover:text-white text-xs font-medium"
           >
-            Catálogo ↗
+            <span>Catálogo</span>
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 17L17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
           </a>
         </div>
       </header>
-      <main className="flex-1 p-4 sm:p-6 md:p-8 pb-8 pl-16 sm:pl-20 md:pl-24 max-w-5xl mx-auto w-full overflow-auto">{children}</main>
+
+      <main className="flex-1 p-4 sm:p-6 md:p-8 pt-5 sm:pt-6 pb-10 pl-16 sm:pl-20 md:pl-24 max-w-5xl mx-auto w-full">
+        {children}
+      </main>
       <AdminDock />
     </div>
   );

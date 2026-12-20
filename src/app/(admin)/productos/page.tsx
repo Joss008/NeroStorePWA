@@ -471,7 +471,7 @@ export default function ProductosPage() {
       <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 w-full min-w-0">
         <div className="flex items-center gap-3 flex-1 min-w-0">
           <div
-            className="w-11 h-11 rounded-xl flex items-center justify-center text-xl flex-shrink-0 overflow-hidden border border-white/10"
+            className="w-11 h-11 rounded-xl flex items-center justify-center text-xl flex-shrink-0 overflow-hidden border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]"
             style={preview ? undefined : { background: p.gradient }}
           >
             {preview ? (
@@ -485,33 +485,35 @@ export default function ProductosPage() {
             <div className="flex items-center gap-1.5">
               <p className="font-semibold text-white text-sm truncate">{p.name}</p>
               {p.popular && (
-                <span className="text-amber-400 text-xs flex-shrink-0" title="Destacado">
+                <span className="text-amber-300 text-xs flex-shrink-0" title="Destacado">
                   ★
                 </span>
               )}
               {!p.inStock && (
-                <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-red-500/15 text-red-400 border border-red-500/30 flex-shrink-0">
+                <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/35 flex-shrink-0">
                   Agotado
                 </span>
               )}
             </div>
             <div className="flex items-center gap-1.5 mt-1 flex-wrap">
-              <span className="text-[10px] font-medium uppercase px-1.5 py-0.5 rounded-full bg-white/5 text-white/60 border border-white/10">
+              <span className="text-[10px] font-medium uppercase px-2 py-0.5 rounded-full bg-white/[0.08] text-white/70 border border-white/15">
                 {p.category}
               </span>
-              <span className="text-[10px] font-medium uppercase px-1.5 py-0.5 rounded-full bg-accent/10 text-accent border border-accent/20">
+              <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-accent/15 text-accent-light border border-accent/30">
                 {p.rarity}
               </span>
-              <span className="sm:hidden text-[11px] text-white/50 truncate">
+              <span className="sm:hidden text-[11px] text-white/55 truncate tabular-nums">
                 {formatCurrency(p.prices.PEN, "PEN")} · {formatCurrency(p.prices.MXN, "MXN")} ·{" "}
                 {formatCurrency(p.prices.COP, "COP")}
               </span>
             </div>
           </div>
 
-          <div className="hidden sm:block text-right flex-shrink-0 pl-2">
-            <p className="font-bold text-accent text-sm leading-tight">{formatCurrency(p.prices.PEN, "PEN")}</p>
-            <p className="text-[11px] text-white/40">
+          <div className="hidden sm:block text-right flex-shrink-0 pl-2 tabular-nums">
+            <p className="font-bold text-accent-light text-sm leading-tight">
+              {formatCurrency(p.prices.PEN, "PEN")}
+            </p>
+            <p className="text-[11px] text-white/45">
               {formatCurrency(p.prices.MXN, "MXN")} · {formatCurrency(p.prices.COP, "COP")}
             </p>
           </div>
@@ -520,23 +522,23 @@ export default function ProductosPage() {
         <div className="flex items-center gap-1.5 flex-shrink-0" onClick={stop}>
           <button
             onClick={() => handleQuickToggleStock(p)}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all ${
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold backdrop-blur-md transition-all ${
               p.inStock
-                ? "bg-green-500/15 text-green-400 border border-green-500/30 hover:bg-green-500/25"
-                : "bg-red-500/15 text-red-400 border border-red-500/30 hover:bg-red-500/25"
+                ? "bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 hover:bg-emerald-500/25"
+                : "bg-rose-500/15 text-rose-300 border border-rose-400/35 hover:bg-rose-500/25"
             }`}
             title="Clic para cambiar estado de stock al instante"
           >
-            <span className={`w-1.5 h-1.5 rounded-full ${p.inStock ? "bg-green-400" : "bg-red-400"}`} />
+            <span className={`w-1.5 h-1.5 rounded-full ${p.inStock ? "bg-emerald-400" : "bg-rose-400"}`} />
             <span>{p.inStock ? "Activo" : "Agotado"}</span>
           </button>
 
           <button
             onClick={() => handleQuickTogglePopular(p)}
-            className={`p-1.5 rounded-lg transition-colors ${
+            className={`p-1.5 rounded-lg border transition-colors ${
               p.popular
-                ? "text-amber-400 bg-amber-400/10 hover:bg-amber-400/20"
-                : "text-white/20 hover:text-amber-400/60 hover:bg-white/5"
+                ? "text-amber-300 bg-amber-400/15 border-amber-400/35 hover:bg-amber-400/25"
+                : "text-white/35 border-transparent hover:text-amber-300 hover:bg-white/[0.08]"
             }`}
             title={p.popular ? "Quitar de destacados" : "Marcar como destacado (Popular)"}
           >
@@ -545,7 +547,7 @@ export default function ProductosPage() {
 
           <button
             onClick={() => openEdit(p)}
-            className="text-white/40 hover:text-white hover:bg-white/10 p-1.5 rounded-lg transition-colors"
+            className="text-white/55 hover:text-white hover:bg-white/[0.1] p-1.5 rounded-lg transition-colors"
             title="Editar detalles del producto"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -556,7 +558,7 @@ export default function ProductosPage() {
 
           <button
             onClick={() => setProductToDelete(p)}
-            className="text-white/40 hover:text-red-400 hover:bg-red-500/10 p-1.5 rounded-lg transition-colors"
+            className="text-white/55 hover:text-rose-300 hover:bg-rose-500/15 p-1.5 rounded-lg transition-colors"
             title="Eliminar producto"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -570,10 +572,10 @@ export default function ProductosPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-fade-in-up">
       {/* Toast flotante de retroalimentación */}
       {toastMessage && (
-        <div className="fixed top-6 right-6 z-50 bg-scene-900 border border-accent/40 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 animate-fade-in-up glow-red">
+        <div className="fixed top-6 right-6 z-50 liquid-glass-elevated !border-accent/40 text-white px-5 py-3 rounded-full flex items-center gap-3 animate-fade-in-up">
           <span className="w-2 h-2 rounded-full bg-accent animate-ping" />
           <p className="text-xs sm:text-sm font-medium">{toastMessage}</p>
         </div>
@@ -582,24 +584,21 @@ export default function ProductosPage() {
       {/* HEADER PRINCIPAL */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-medium mb-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-glass-ruby text-accent-light text-xs font-medium mb-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent-light animate-pulse" />
             Catálogo en Tiempo Real
           </div>
-          <h1
-            className="text-2xl sm:text-3xl font-bold text-white tracking-tight"
-            style={{ fontFamily: "var(--font-cormorant)" }}
-          >
+          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight font-heading">
             Gestión de Productos
           </h1>
-          <p className="text-xs sm:text-sm text-white/50 mt-0.5">
+          <p className="text-xs sm:text-sm text-white/55 mt-0.5">
             Crea, edita y cambia el stock de tus ítems. Los cambios se sincronizan en vivo con el catálogo público.
           </p>
         </div>
 
         <button
           onClick={openCreate}
-          className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-light text-white px-5 py-2.5 rounded-full font-semibold text-xs sm:text-sm transition-all active:scale-95 glow-red shadow-lg shadow-accent/20 flex-shrink-0"
+          className="btn-liquid-primary px-5 py-2.5 text-xs sm:text-sm flex-shrink-0"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <line x1="12" y1="5" x2="12" y2="19" />
@@ -611,54 +610,65 @@ export default function ProductosPage() {
 
       {/* TARJETAS DE MÉTRICAS RÁPIDAS */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="bg-scene-900/80 border border-white/5 rounded-2xl p-4 flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center text-xl flex-shrink-0">
-            📦
+        <div className="liquid-glass liquid-glass-interactive rounded-2xl p-4 flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-xl bg-white/[0.08] border border-white/15 backdrop-blur-md flex items-center justify-center text-white/80 flex-shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+              <path d="M3.3 7 12 12l8.7-5M12 22V12" />
+            </svg>
           </div>
           <div>
-            <p className="text-white/40 text-[11px] uppercase tracking-wider font-medium">Total Productos</p>
-            <p className="text-xl sm:text-2xl font-bold text-white mt-0.5">{stats.total}</p>
+            <p className="text-white/55 text-[11px] uppercase tracking-wider font-medium">Total Productos</p>
+            <p className="text-xl sm:text-2xl font-bold text-white mt-0.5 tabular-nums font-heading">{stats.total}</p>
           </div>
         </div>
 
-        <div className="bg-scene-900/80 border border-green-500/10 rounded-2xl p-4 flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-green-500/10 text-green-400 flex items-center justify-center text-xl flex-shrink-0">
-            🟢
+        <div className="liquid-glass liquid-glass-interactive rounded-2xl p-4 flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-xl bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 backdrop-blur-md flex items-center justify-center flex-shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
           </div>
           <div>
-            <p className="text-green-400/70 text-[11px] uppercase tracking-wider font-medium">En Stock</p>
-            <p className="text-xl sm:text-2xl font-bold text-white mt-0.5">{stats.activos}</p>
+            <p className="text-emerald-300/80 text-[11px] uppercase tracking-wider font-medium">En Stock</p>
+            <p className="text-xl sm:text-2xl font-bold text-white mt-0.5 tabular-nums font-heading">{stats.activos}</p>
           </div>
         </div>
 
-        <div className="bg-scene-900/80 border border-red-500/10 rounded-2xl p-4 flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center text-xl flex-shrink-0">
-            🔴
+        <div className="liquid-glass liquid-glass-interactive rounded-2xl p-4 flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-300 backdrop-blur-md flex items-center justify-center flex-shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <line x1="15" y1="9" x2="9" y2="15" />
+              <line x1="9" y1="9" x2="15" y2="15" />
+            </svg>
           </div>
           <div>
-            <p className="text-red-400/70 text-[11px] uppercase tracking-wider font-medium">Agotados</p>
-            <p className="text-xl sm:text-2xl font-bold text-white mt-0.5">{stats.agotados}</p>
+            <p className="text-rose-300/80 text-[11px] uppercase tracking-wider font-medium">Agotados</p>
+            <p className="text-xl sm:text-2xl font-bold text-white mt-0.5 tabular-nums font-heading">{stats.agotados}</p>
           </div>
         </div>
 
-        <div className="bg-scene-900/80 border border-amber-500/10 rounded-2xl p-4 flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-xl flex-shrink-0">
-            ⭐
+        <div className="liquid-glass liquid-glass-interactive rounded-2xl p-4 flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-xl bg-amber-400/15 border border-amber-400/30 text-amber-300 backdrop-blur-md flex items-center justify-center flex-shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
           </div>
           <div>
-            <p className="text-amber-400/70 text-[11px] uppercase tracking-wider font-medium">Destacados</p>
-            <p className="text-xl sm:text-2xl font-bold text-white mt-0.5">{stats.destacados}</p>
+            <p className="text-amber-300/80 text-[11px] uppercase tracking-wider font-medium">Destacados</p>
+            <p className="text-xl sm:text-2xl font-bold text-white mt-0.5 tabular-nums font-heading">{stats.destacados}</p>
           </div>
         </div>
       </div>
 
       {/* BARRA DE BÚSQUEDA Y FILTROS INTELIGENTES */}
-      <div className="bg-scene-900/70 border border-white/5 rounded-2xl p-3.5 space-y-3">
+      <div className="liquid-glass rounded-2xl p-4 space-y-3.5">
         <div className="flex flex-col md:flex-row gap-3">
           {/* Input de Búsqueda */}
           <div className="relative flex-1">
             <svg
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/30"
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none"
               width="16"
               height="16"
               viewBox="0 0 24 24"
@@ -676,12 +686,12 @@ export default function ProductosPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Buscar por nombre, categoría o descripción..."
-              className="w-full bg-scene-950 border border-white/10 rounded-xl pl-10 pr-9 py-2.5 text-xs sm:text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-accent transition-colors"
+              className="liquid-input pl-10 pr-9 py-2.5 text-xs sm:text-sm"
             />
             {search && (
               <button
                 onClick={() => setSearch("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white text-xs"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-white/45 hover:text-white text-xs"
               >
                 ✕
               </button>
@@ -692,7 +702,7 @@ export default function ProductosPage() {
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="bg-scene-950 border border-white/10 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-accent transition-colors md:w-56"
+            className="liquid-input px-4 py-2.5 text-xs sm:text-sm md:w-56"
           >
             <option value="">Todas las categorías</option>
             {ALL_CATEGORIES.map((cat) => (
@@ -704,67 +714,70 @@ export default function ProductosPage() {
         </div>
 
         {/* Píldoras de Filtro Rápido por Estado */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/5">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
           <div className="flex flex-wrap items-center gap-1.5 text-xs">
-            <span className="text-white/40 text-[11px] mr-1 hidden sm:inline">Filtrar:</span>
+            <span className="text-white/50 text-[11px] mr-1 hidden sm:inline">Filtrar:</span>
             <button
               onClick={() => setStatusFilter("todos")}
-              className={`px-3 py-1 rounded-full font-medium transition-colors ${
+              className={`px-3.5 py-1 rounded-full font-medium transition-all tabular-nums ${
                 statusFilter === "todos"
-                  ? "bg-white text-black font-semibold"
-                  : "bg-white/5 text-white/60 hover:bg-white/10"
+                  ? "bg-white text-black font-semibold shadow-[0_6px_18px_rgba(255,255,255,0.22)]"
+                  : "liquid-pill text-white/70 hover:text-white"
               }`}
             >
               Todos ({stats.total})
             </button>
             <button
               onClick={() => setStatusFilter("activos")}
-              className={`px-3 py-1 rounded-full font-medium transition-colors flex items-center gap-1.5 ${
+              className={`px-3.5 py-1 rounded-full font-medium transition-all flex items-center gap-1.5 tabular-nums ${
                 statusFilter === "activos"
-                  ? "bg-green-500 text-black font-semibold"
-                  : "bg-white/5 text-green-400/80 hover:bg-white/10"
+                  ? "bg-emerald-400 text-black font-semibold shadow-[0_6px_18px_rgba(52,211,153,0.3)]"
+                  : "liquid-pill text-emerald-300/90 hover:text-emerald-200"
               }`}
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
+              <span className="w-1.5 h-1.5 rounded-full bg-current" />
               Activos ({stats.activos})
             </button>
             <button
               onClick={() => setStatusFilter("agotados")}
-              className={`px-3 py-1 rounded-full font-medium transition-colors flex items-center gap-1.5 ${
+              className={`px-3.5 py-1 rounded-full font-medium transition-all flex items-center gap-1.5 tabular-nums ${
                 statusFilter === "agotados"
-                  ? "bg-red-500 text-white font-semibold"
-                  : "bg-white/5 text-red-400/80 hover:bg-white/10"
+                  ? "btn-liquid-primary"
+                  : "liquid-pill text-rose-300/90 hover:text-rose-200"
               }`}
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
+              <span className="w-1.5 h-1.5 rounded-full bg-current" />
               Agotados ({stats.agotados})
             </button>
             <button
               onClick={() => setStatusFilter("destacados")}
-              className={`px-3 py-1 rounded-full font-medium transition-colors flex items-center gap-1.5 ${
+              className={`px-3.5 py-1 rounded-full font-medium transition-all flex items-center gap-1.5 tabular-nums ${
                 statusFilter === "destacados"
-                  ? "bg-amber-400 text-black font-semibold"
-                  : "bg-white/5 text-amber-300/80 hover:bg-white/10"
+                  ? "bg-amber-400 text-black font-semibold shadow-[0_6px_18px_rgba(251,191,36,0.3)]"
+                  : "liquid-pill text-amber-300/90 hover:text-amber-200"
               }`}
             >
-              ⭐ Destacados ({stats.destacados})
+              ★ Destacados ({stats.destacados})
             </button>
           </div>
 
-          <p className="text-[11px] text-white/40">
-            Mostrando <span className="text-white font-medium">{filtered.length}</span> resultados
+          <p className="text-[11px] text-white/50 tabular-nums">
+            Mostrando <span className="text-white font-semibold">{filtered.length}</span> resultados
           </p>
         </div>
       </div>
 
       {/* LISTA / TABLA DE PRODUCTOS */}
       {filtered.length === 0 ? (
-        <div className="bg-scene-900/60 border border-white/5 rounded-3xl p-12 text-center">
-          <div className="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-3">
-            🔍
+        <div className="liquid-glass rounded-3xl p-12 text-center">
+          <div className="w-14 h-14 liquid-glass-well rounded-2xl flex items-center justify-center text-white/60 mx-auto mb-3">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
           </div>
-          <p className="text-white font-semibold text-base mb-1">No se encontraron productos</p>
-          <p className="text-white/40 text-xs sm:text-sm max-w-sm mx-auto mb-4">
+          <p className="text-white font-semibold text-base mb-1 font-heading">No se encontraron productos</p>
+          <p className="text-white/50 text-xs sm:text-sm max-w-sm mx-auto mb-4">
             No hay productos que coincidan con los filtros seleccionados. Prueba a limpiar la búsqueda o agrega uno nuevo.
           </p>
           <button
@@ -773,7 +786,7 @@ export default function ProductosPage() {
               setCategoryFilter("");
               setStatusFilter("todos");
             }}
-            className="text-xs text-accent hover:underline font-medium"
+            className="liquid-pill px-4 py-2 rounded-full text-xs text-accent-light hover:text-white font-medium"
           >
             Limpiar todos los filtros
           </button>
@@ -800,16 +813,13 @@ export default function ProductosPage() {
         <Modal onClose={closeModal}>
           <div className="space-y-5">
             {/* Cabecera del Modal */}
-            <div className="border-b border-white/5 pb-4">
-              <div className="flex items-center justify-between">
+            <div className="border-b border-white/10 pb-4">
+              <div className="flex items-center justify-between pr-10">
                 <div>
-                  <h2
-                    className="text-2xl font-bold text-white tracking-tight"
-                    style={{ fontFamily: "var(--font-cormorant)" }}
-                  >
+                  <h2 className="text-2xl font-bold text-white tracking-tight font-heading">
                     {editingProduct ? `Editar "${editingProduct.name}"` : "Nuevo Producto en Catálogo"}
                   </h2>
-                  <p className="text-xs text-white/40 mt-0.5">
+                  <p className="text-xs text-white/55 mt-0.5">
                     {editingProduct
                       ? "Modifica precios, descripción o imágenes. Se actualizará en el catálogo público de inmediato."
                       : "Registra un nuevo ítem con cálculo automático de divisas y vista previa en tiempo real."}
@@ -818,39 +828,39 @@ export default function ProductosPage() {
               </div>
 
               {/* Pestañas de Navegación del Formulario */}
-              <div className="flex items-center gap-2 mt-4">
+              <div className="flex flex-wrap items-center gap-2 mt-4">
                 <button
                   type="button"
                   onClick={() => setActiveTab("general")}
-                  className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
+                  className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${
                     activeTab === "general"
-                      ? "bg-accent text-white glow-red"
-                      : "bg-white/5 text-white/60 hover:text-white hover:bg-white/10"
+                      ? "btn-liquid-primary"
+                      : "liquid-pill text-white/70 hover:text-white"
                   }`}
                 >
-                  📝 1. Información General
+                  1. Información General
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab("precios")}
-                  className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
+                  className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${
                     activeTab === "precios"
-                      ? "bg-accent text-white glow-red"
-                      : "bg-white/5 text-white/60 hover:text-white hover:bg-white/10"
+                      ? "btn-liquid-primary"
+                      : "liquid-pill text-white/70 hover:text-white"
                   }`}
                 >
-                  💰 2. Precios & Ofertas
+                  2. Precios & Ofertas
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab("multimedia")}
-                  className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
+                  className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${
                     activeTab === "multimedia"
-                      ? "bg-accent text-white glow-red"
-                      : "bg-white/5 text-white/60 hover:text-white hover:bg-white/10"
+                      ? "btn-liquid-primary"
+                      : "liquid-pill text-white/70 hover:text-white"
                   }`}
                 >
-                  🎨 3. Imagen & Opciones
+                  3. Imagen & Opciones
                 </button>
               </div>
             </div>
@@ -918,7 +928,7 @@ export default function ProductosPage() {
                             type="text"
                             value={form.emoji}
                             onChange={(e) => updateField("emoji", e.target.value)}
-                            className="w-14 h-11 text-center text-xl bg-scene-950 border border-white/10 rounded-xl text-white focus:outline-none focus:border-accent"
+                            className="w-14 h-11 text-center text-xl liquid-glass-well rounded-xl text-white focus:outline-none focus:border-accent-light"
                             maxLength={2}
                           />
                           <div className="flex flex-wrap items-center gap-1.5 flex-1">
@@ -929,8 +939,8 @@ export default function ProductosPage() {
                                 onClick={() => updateField("emoji", s.emoji)}
                                 className={`px-2 py-1 rounded-lg text-sm transition-all ${
                                   form.emoji === s.emoji
-                                    ? "bg-accent/20 border border-accent/40 scale-105"
-                                    : "bg-white/5 hover:bg-white/10 border border-white/5"
+                                    ? "liquid-glass-ruby scale-105"
+                                    : "liquid-pill hover:scale-105"
                                 }`}
                                 title={s.label}
                               >
@@ -967,7 +977,7 @@ export default function ProductosPage() {
                       <button
                         type="button"
                         onClick={() => setActiveTab("precios")}
-                        className="w-full bg-white/5 hover:bg-white/10 text-white py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
+                        className="w-full liquid-pill text-white py-2.5 rounded-full text-xs font-semibold flex items-center justify-center gap-1.5"
                       >
                         <span>Siguiente: Configurar Precios & Ofertas</span>
                         <span>→</span>
@@ -978,21 +988,20 @@ export default function ProductosPage() {
                   {/* PESTAÑA 2: PRECIOS */}
                   {activeTab === "precios" && (
                     <div className="space-y-4 animate-fade-in-up">
-                      <div className="bg-accent/10 border border-accent/30 rounded-2xl p-3.5 space-y-2">
-                        <div className="flex items-center justify-between">
+                      <div className="liquid-glass-ruby rounded-2xl p-3.5 space-y-2">
+                        <div className="flex items-center justify-between gap-2">
                           <p className="text-xs text-white font-semibold flex items-center gap-1.5">
-                            <span>✨</span>
                             <span>Asistente de Auto-Conversión de Monedas</span>
                           </p>
                           <button
                             type="button"
                             onClick={handleAutoConvertCurrencies}
-                            className="bg-accent hover:bg-accent-light text-white px-3 py-1 rounded-lg text-xs font-semibold transition-all glow-red"
+                            className="btn-liquid-primary px-3.5 py-1 text-xs"
                           >
                             Auto-calcular
                           </button>
                         </div>
-                        <p className="text-[11px] text-white/60">
+                        <p className="text-[11px] text-white/70">
                           Ingresa el precio en <strong>Soles (PEN)</strong> y presiona auto-calcular para rellenar instantáneamente Pesos Mexicanos (MXN) y Pesos Colombianos (COP).
                         </p>
                       </div>
@@ -1002,13 +1011,13 @@ export default function ProductosPage() {
                         <label className="label-base">Precios de Venta *</label>
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                           {ALL_CURRENCIES.map((c) => (
-                            <div key={c} className="bg-scene-950 border border-white/10 rounded-xl p-2.5">
+                            <div key={c} className="liquid-glass-well rounded-xl p-2.5">
                               <div className="flex items-center justify-between mb-1.5">
-                                <span className="text-xs font-semibold text-white/70 flex items-center gap-1">
+                                <span className="text-xs font-semibold text-white/75 flex items-center gap-1">
                                   <span>{CURRENCY_FLAGS[c]}</span>
                                   <span>{c}</span>
                                 </span>
-                                <span className="text-[10px] text-white/40">{CURRENCY_LABELS[c]}</span>
+                                <span className="text-[10px] text-white/45">{CURRENCY_LABELS[c]}</span>
                               </div>
                               <input
                                 type="number"
@@ -1017,7 +1026,7 @@ export default function ProductosPage() {
                                 value={form.prices[c]}
                                 onChange={(e) => updatePrice(c, e.target.value)}
                                 placeholder="0"
-                                className="w-full bg-transparent text-sm font-bold text-white focus:outline-none"
+                                className="w-full bg-transparent text-sm font-bold text-white tabular-nums focus:outline-none"
                               />
                             </div>
                           ))}
@@ -1025,7 +1034,7 @@ export default function ProductosPage() {
                       </div>
 
                       {/* Atajos de Descuento */}
-                      <div className="space-y-2 pt-2 border-t border-white/5">
+                      <div className="space-y-2 pt-2 border-t border-white/10">
                         <label className="label-base">¿Tiene Descuento / Oferta?</label>
                         <div className="flex flex-wrap items-center gap-1.5">
                           {[
@@ -1039,10 +1048,10 @@ export default function ProductosPage() {
                               key={item.val}
                               type="button"
                               onClick={() => applyDiscountPercent(item.val)}
-                              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
                                 form.discountPercent === item.val
-                                  ? "bg-red-500 text-white glow-red"
-                                  : "bg-white/5 text-white/70 hover:bg-white/10"
+                                  ? "btn-liquid-primary"
+                                  : "liquid-pill text-white/75 hover:text-white"
                               }`}
                             >
                               {item.label}
@@ -1053,14 +1062,14 @@ export default function ProductosPage() {
                         {form.hasDiscount && (
                           <div className="grid grid-cols-3 gap-2.5 pt-2">
                             {ALL_CURRENCIES.map((c) => (
-                              <div key={c} className="bg-scene-950/60 border border-white/5 rounded-xl p-2">
-                                <span className="text-[10px] text-white/40 block mb-1">Precio Original ({c})</span>
+                              <div key={c} className="liquid-glass-well rounded-xl p-2">
+                                <span className="text-[10px] text-white/45 block mb-1">Precio Original ({c})</span>
                                 <input
                                   type="number"
                                   min={0}
                                   value={form.originalPrices[c]}
                                   onChange={(e) => updateOriginalPrice(c, e.target.value)}
-                                  className="w-full bg-transparent text-xs text-white/70 line-through focus:outline-none"
+                                  className="w-full bg-transparent text-xs text-white/75 line-through tabular-nums focus:outline-none"
                                   placeholder="0"
                                 />
                               </div>
@@ -1070,7 +1079,7 @@ export default function ProductosPage() {
                       </div>
 
                       {/* Precios Físicos (Opcional) */}
-                      <div className="pt-2 border-t border-white/5 space-y-2">
+                      <div className="pt-2 border-t border-white/10 space-y-2">
                         <label className="flex items-center gap-2 cursor-pointer">
                           <input
                             type="checkbox"
@@ -1078,7 +1087,7 @@ export default function ProductosPage() {
                             onChange={(e) => updateField("hasPhysical", e.target.checked)}
                             className="w-4 h-4 rounded accent-accent"
                           />
-                          <span className="text-xs text-white/80 font-medium">
+                          <span className="text-xs text-white/85 font-medium">
                             Ofrecer opción de fruta física / tradeable
                           </span>
                         </label>
@@ -1086,14 +1095,14 @@ export default function ProductosPage() {
                         {form.hasPhysical && (
                           <div className="grid grid-cols-3 gap-2.5 pt-1">
                             {ALL_CURRENCIES.map((c) => (
-                              <div key={c} className="bg-scene-950 border border-white/10 rounded-xl p-2">
-                                <span className="text-[10px] text-white/40 block mb-1">Físico ({c})</span>
+                              <div key={c} className="liquid-glass-well rounded-xl p-2">
+                                <span className="text-[10px] text-white/45 block mb-1">Físico ({c})</span>
                                 <input
                                   type="number"
                                   min={0}
                                   value={form.physicalPrices[c]}
                                   onChange={(e) => updatePhysicalPrice(c, e.target.value)}
-                                  className="w-full bg-transparent text-xs text-white focus:outline-none"
+                                  className="w-full bg-transparent text-xs text-white tabular-nums focus:outline-none"
                                   placeholder="0"
                                 />
                               </div>
@@ -1105,7 +1114,7 @@ export default function ProductosPage() {
                       <button
                         type="button"
                         onClick={() => setActiveTab("multimedia")}
-                        className="w-full bg-white/5 hover:bg-white/10 text-white py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
+                        className="w-full liquid-pill text-white py-2.5 rounded-full text-xs font-semibold flex items-center justify-center gap-1.5"
                       >
                         <span>Siguiente: Imagen & Opciones</span>
                         <span>→</span>
@@ -1119,21 +1128,21 @@ export default function ProductosPage() {
                       {/* Imagen */}
                       <div>
                         <label className="label-base">Imagen del Producto</label>
-                        <div className="bg-scene-950 border border-white/10 rounded-2xl p-4 space-y-3">
+                        <div className="liquid-glass-well rounded-2xl p-4 space-y-3">
                           {previewImage ? (
                             <div className="flex items-center gap-3">
-                              <div className="w-16 h-16 rounded-xl overflow-hidden border border-white/10 flex-shrink-0">
+                              <div className="w-16 h-16 rounded-xl overflow-hidden border border-white/15 flex-shrink-0">
                                 <img src={previewImage} alt="Preview" className="w-full h-full object-cover" />
                               </div>
                               <div className="flex-1 min-w-0">
                                 <p className="text-xs text-white font-medium truncate">Imagen lista</p>
-                                <p className="text-[10px] text-white/40">
+                                <p className="text-[10px] text-white/45">
                                   {form.imageData ? "Archivo local subido" : "Enlace web externo"}
                                 </p>
                                 <button
                                   type="button"
                                   onClick={clearImage}
-                                  className="text-[11px] text-red-400 hover:underline mt-1 font-medium"
+                                  className="text-[11px] text-rose-300 hover:underline mt-1 font-medium"
                                 >
                                   Quitar imagen
                                 </button>
@@ -1147,14 +1156,14 @@ export default function ProductosPage() {
                                   type="file"
                                   accept="image/*"
                                   onChange={handleFileUpload}
-                                  className="block w-full text-xs text-white/60 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-accent/20 file:text-accent hover:file:bg-accent/30 file:cursor-pointer cursor-pointer"
+                                  className="block w-full text-xs text-white/65 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border file:border-accent/35 file:text-xs file:font-semibold file:bg-accent/20 file:text-accent-light hover:file:bg-accent/30 file:cursor-pointer cursor-pointer"
                                 />
-                                <p className="text-[10px] text-white/30 mt-1">PNG, JPG, WEBP (hasta 1.5 MB)</p>
+                                <p className="text-[10px] text-white/40 mt-1">PNG, JPG, WEBP (hasta 1.5 MB)</p>
                               </div>
 
                               <div className="flex items-center gap-2">
                                 <div className="flex-1 h-px bg-white/10" />
-                                <span className="text-[10px] text-white/40 uppercase tracking-wider">o pegar URL</span>
+                                <span className="text-[10px] text-white/45 uppercase tracking-wider">o pegar URL</span>
                                 <div className="flex-1 h-px bg-white/10" />
                               </div>
 
@@ -1191,7 +1200,7 @@ export default function ProductosPage() {
                             <button
                               type="button"
                               onClick={handleAddFeature}
-                              className="bg-white/10 hover:bg-white/20 text-white px-3 py-2 rounded-xl text-xs font-semibold transition-colors"
+                              className="liquid-pill text-white px-4 py-2 rounded-xl text-xs font-semibold"
                             >
                               + Añadir
                             </button>
@@ -1201,13 +1210,13 @@ export default function ProductosPage() {
                             {form.features.map((feat, idx) => (
                               <span
                                 key={idx}
-                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-white/80"
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full liquid-pill text-xs text-white/85"
                               >
                                 <span>{feat}</span>
                                 <button
                                   type="button"
                                   onClick={() => handleRemoveFeature(idx)}
-                                  className="text-white/40 hover:text-red-400"
+                                  className="text-white/45 hover:text-rose-300"
                                 >
                                   ×
                                 </button>
@@ -1218,8 +1227,8 @@ export default function ProductosPage() {
                       </div>
 
                       {/* Opciones de Estado */}
-                      <div className="grid grid-cols-2 gap-3 pt-2 border-t border-white/5">
-                        <label className="flex items-center gap-2.5 p-3 rounded-xl bg-scene-950 border border-white/5 cursor-pointer hover:border-white/10 transition-colors">
+                      <div className="grid grid-cols-2 gap-3 pt-2 border-t border-white/10">
+                        <label className="flex items-center gap-2.5 p-3 rounded-xl liquid-glass-well cursor-pointer hover:border-white/20 transition-colors">
                           <input
                             type="checkbox"
                             checked={form.inStock}
@@ -1228,11 +1237,11 @@ export default function ProductosPage() {
                           />
                           <div>
                             <span className="text-xs text-white font-medium block">En Stock</span>
-                            <span className="text-[10px] text-white/40">Disponible para compra</span>
+                            <span className="text-[10px] text-white/45">Disponible para compra</span>
                           </div>
                         </label>
 
-                        <label className="flex items-center gap-2.5 p-3 rounded-xl bg-scene-950 border border-white/5 cursor-pointer hover:border-white/10 transition-colors">
+                        <label className="flex items-center gap-2.5 p-3 rounded-xl liquid-glass-well cursor-pointer hover:border-white/20 transition-colors">
                           <input
                             type="checkbox"
                             checked={form.popular}
@@ -1241,7 +1250,7 @@ export default function ProductosPage() {
                           />
                           <div>
                             <span className="text-xs text-white font-medium block">Destacado</span>
-                            <span className="text-[10px] text-white/40">Aparece en inicio</span>
+                            <span className="text-[10px] text-white/45">Aparece en inicio</span>
                           </div>
                         </label>
                       </div>
@@ -1250,18 +1259,18 @@ export default function ProductosPage() {
                 </div>
 
                 {/* COLUMNA DERECHA: LIVE CARD PREVIEW EN TIEMPO REAL (5 cols) */}
-                <div className="lg:col-span-5 bg-scene-950/80 border border-white/10 rounded-2xl p-4 flex flex-col justify-between space-y-4">
+                <div className="lg:col-span-5 liquid-glass-well rounded-2xl p-4 flex flex-col justify-between space-y-4">
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-[10px] font-bold text-accent uppercase tracking-wider flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-accent animate-ping" />
+                      <span className="text-[10px] font-bold text-accent-light uppercase tracking-wider flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-accent-light animate-ping" />
                         Vista Previa en Vivo
                       </span>
-                      <span className="text-[10px] text-white/40">Catálogo público</span>
+                      <span className="text-[10px] text-white/45">Catálogo público</span>
                     </div>
 
                     {/* Tarjeta simulada de Blox Fruits idéntica a la tienda */}
-                    <div className="bg-scene-800 rounded-2xl overflow-hidden border border-white/10 max-w-[260px] mx-auto shadow-2xl">
+                    <div className="liquid-glass rounded-2xl overflow-hidden max-w-[260px] mx-auto">
                       <div className="relative aspect-square overflow-hidden">
                         {previewImage ? (
                           <img src={previewImage} alt="Preview" className="w-full h-full object-cover" />
@@ -1279,7 +1288,7 @@ export default function ProductosPage() {
 
                         {form.hasDiscount && form.discountPercent > 0 && (
                           <div className="absolute top-2 right-2">
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-500 text-white">
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-500 text-white shadow-sm">
                               -{form.discountPercent}%
                             </span>
                           </div>
@@ -1287,38 +1296,35 @@ export default function ProductosPage() {
 
                         {form.popular && (
                           <div className="absolute top-2 left-2">
-                            <span className="text-[9px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full bg-accent text-white glow-red">
+                            <span className="text-[9px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full btn-liquid-primary">
                               Popular
                             </span>
                           </div>
                         )}
 
                         {!form.inStock && (
-                          <div className="absolute inset-0 bg-black/70 backdrop-blur-[2px] flex items-center justify-center">
-                            <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-red-500/80 text-white">
+                          <div className="absolute inset-0 bg-black/70 backdrop-blur-[3px] flex items-center justify-center">
+                            <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full liquid-glass-ruby text-white">
                               Agotado
                             </span>
                           </div>
                         )}
                       </div>
 
-                      <div className="p-3">
-                        <h3
-                          className="text-white text-sm font-semibold leading-tight mb-1 truncate"
-                          style={{ fontFamily: "var(--font-cormorant)" }}
-                        >
+                      <div className="p-3.5">
+                        <h3 className="text-white text-sm font-semibold leading-tight mb-1 truncate font-heading">
                           {form.name || "Nombre del Producto"}
                         </h3>
-                        <p className="text-[11px] text-white/40 line-clamp-1 mb-2">
+                        <p className="text-[11px] text-white/50 line-clamp-1 mb-2">
                           {form.shortDescription || "Descripción breve del producto..."}
                         </p>
 
-                        <div className="flex items-center gap-2">
-                          <span className="text-accent font-bold text-sm">
+                        <div className="flex items-center gap-2 tabular-nums">
+                          <span className="text-accent-light font-bold text-sm">
                             {form.prices.PEN ? `S/ ${form.prices.PEN}` : "S/ 0"}
                           </span>
                           {form.hasDiscount && form.originalPrices.PEN && (
-                            <span className="text-white/30 text-[10px] line-through">
+                            <span className="text-white/35 text-[10px] line-through">
                               S/ {form.originalPrices.PEN}
                             </span>
                           )}
@@ -1327,8 +1333,8 @@ export default function ProductosPage() {
                     </div>
                   </div>
 
-                  <div className="text-center pt-2 border-t border-white/5">
-                    <p className="text-[11px] text-white/40">
+                  <div className="text-center pt-2 border-t border-white/10">
+                    <p className="text-[11px] text-white/45">
                       Así es exactamente como tus clientes verán este ítem en la tienda.
                     </p>
                   </div>
@@ -1337,26 +1343,25 @@ export default function ProductosPage() {
 
               {/* Mensajes de Error */}
               {error && (
-                <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-3 text-red-400 text-xs flex items-center gap-2">
-                  <span>⚠️</span>
+                <div className="bg-rose-500/15 border border-rose-400/35 rounded-xl p-3 text-rose-300 text-xs flex items-center gap-2">
                   <span>{error}</span>
                 </div>
               )}
 
               {/* Botones de Acción */}
-              <div className="flex gap-3 pt-3 border-t border-white/5">
+              <div className="flex gap-3 pt-3 border-t border-white/10">
                 <button
                   type="button"
                   onClick={closeModal}
                   disabled={saving}
-                  className="flex-1 bg-white/5 text-white/60 py-3 rounded-full font-medium text-xs sm:text-sm hover:bg-white/10 transition-colors disabled:opacity-50"
+                  className="flex-1 liquid-pill text-white/75 hover:text-white py-3 rounded-full font-medium text-xs sm:text-sm disabled:opacity-50"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex-1 bg-accent hover:bg-accent-light text-white py-3 rounded-full font-semibold text-xs sm:text-sm transition-all disabled:opacity-50 glow-red shadow-lg shadow-accent/20"
+                  className="flex-1 btn-liquid-primary py-3 text-xs sm:text-sm"
                 >
                   {saving
                     ? "Guardando cambios..."
@@ -1373,24 +1378,24 @@ export default function ProductosPage() {
       {/* MODAL DE CONFIRMACIÓN DE ELIMINACIÓN */}
       {productToDelete && (
         <Modal onClose={() => !deleting && setProductToDelete(null)} small>
-          <div className="w-12 h-12 bg-red-500/10 rounded-full flex items-center justify-center mx-auto mb-4 border border-red-500/20 text-red-400 text-xl">
-            🗑️
+          <div className="w-12 h-12 liquid-glass-ruby rounded-2xl flex items-center justify-center mx-auto mb-4 text-accent-light">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="3 6 5 6 21 6" />
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+            </svg>
           </div>
-          <h3
-            className="text-lg font-bold text-white text-center mb-2"
-            style={{ fontFamily: "var(--font-cormorant)" }}
-          >
+          <h3 className="text-lg font-bold text-white text-center mb-2 font-heading">
             Eliminar del Catálogo
           </h3>
-          <p className="text-white/60 text-xs sm:text-sm text-center mb-6 leading-relaxed">
-            ¿Deseas ocultar <span className="text-white font-semibold">"{productToDelete.name}"</span>? Dejará de ser visible y accesible para los compradores en el catálogo público.
+          <p className="text-white/65 text-xs sm:text-sm text-center mb-6 leading-relaxed">
+            ¿Deseas ocultar <span className="text-white font-semibold">&ldquo;{productToDelete.name}&rdquo;</span>? Dejará de ser visible y accesible para los compradores en el catálogo público.
           </p>
           <div className="flex gap-3">
             <button
               type="button"
               onClick={() => setProductToDelete(null)}
               disabled={deleting}
-              className="flex-1 bg-white/5 text-white/60 py-2.5 rounded-full font-medium text-xs hover:bg-white/10 transition-colors disabled:opacity-50"
+              className="flex-1 liquid-pill text-white/75 hover:text-white py-2.5 rounded-full font-medium text-xs disabled:opacity-50"
             >
               Cancelar
             </button>
@@ -1398,7 +1403,7 @@ export default function ProductosPage() {
               type="button"
               onClick={handleDelete}
               disabled={deleting}
-              className="flex-1 bg-red-500 hover:bg-red-600 text-white py-2.5 rounded-full font-semibold text-xs transition-colors disabled:opacity-50 shadow-lg shadow-red-500/20"
+              className="flex-1 btn-liquid-primary py-2.5 text-xs"
             >
               {deleting ? "Eliminando..." : "Confirmar Eliminación"}
             </button>
@@ -1420,20 +1425,19 @@ function Modal({
 }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 modal-overlay animate-fade-in-up" onClick={onClose} />
       <div
-        className={`relative bg-scene-900 border border-white/10 rounded-3xl ${
+        className={`relative liquid-glass-elevated rounded-3xl ${
           small ? "w-full max-w-sm p-6" : "w-full max-w-4xl p-6 sm:p-7 max-h-[92vh] overflow-y-auto"
-        } shadow-2xl`}
+        } animate-scale-in`}
         onClick={(e) => e.stopPropagation()}
-        style={{ animation: "fade-in-up 0.25s ease-out" }}
       >
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 text-white/40 hover:text-white transition-colors z-10 w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center"
+          className="absolute top-5 right-5 text-white/65 hover:text-white z-10 w-8 h-8 rounded-full liquid-pill flex items-center justify-center"
           aria-label="Cerrar modal"
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
             <line x1="18" y1="6" x2="6" y2="18" />
             <line x1="6" y1="6" x2="18" y2="18" />
           </svg>

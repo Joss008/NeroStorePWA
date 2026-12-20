@@ -7,10 +7,10 @@ import { adminLogout } from "@/lib/admin";
 import { catalogProductsUrl } from "@/lib/catalog";
 
 const navItems = [
-  { path: "/dashboard", label: "Dashboard", icon: "📊" },
-  { path: "/pedidos", label: "Pedidos", icon: "📋" },
-  { path: "/productos", label: "Productos", icon: "📦" },
-  { path: "/medios-pago", label: "Medios de pago", icon: "💳" },
+  { path: "/dashboard", label: "Dashboard" },
+  { path: "/pedidos", label: "Pedidos" },
+  { path: "/productos", label: "Productos" },
+  { path: "/medios-pago", label: "Medios de pago" },
 ];
 
 interface Props {
@@ -58,7 +58,7 @@ export default function AdminSidebar({ mobileOpen = false, onClose }: Props) {
         <img src="/admin/logo.png" alt="PWA Blox" className="h-[67px] w-auto" />
       </Link>
 
-      <nav className="space-y-1 flex-1">
+      <nav className="space-y-1.5 flex-1">
         {navItems.map((item) => {
           const isActive = pathname === item.path;
           return (
@@ -66,43 +66,42 @@ export default function AdminSidebar({ mobileOpen = false, onClose }: Props) {
               key={item.path}
               href={item.path}
               onClick={onClose}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all ${
+              className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition-all ${
                 isActive
-                  ? "bg-accent/15 text-accent font-medium border border-accent/20"
-                  : "text-white/50 hover:bg-white/5 hover:text-white border border-transparent"
+                  ? "liquid-glass-ruby text-white font-semibold"
+                  : "text-white/60 hover:bg-white/[0.07] hover:text-white border border-transparent"
               }`}
             >
-              <span className="text-base">{item.icon}</span>
               {item.label}
             </Link>
           );
         })}
       </nav>
 
-      <div className="mt-auto pt-4 border-t border-white/5 space-y-2">
+      <div className="mt-auto pt-4 border-t border-white/10 space-y-2">
         <a
           href={catalogProductsUrl()}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-white/50 hover:bg-white/5 hover:text-white transition-all"
+          className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-white/65 hover:bg-white/[0.07] hover:text-white transition-all"
         >
-          <span className="text-base">🏠</span>
-          Ver Catálogo Público
+          <span>Ver Catálogo Público</span>
+          <span>↗</span>
         </a>
 
         {confirmLogout ? (
-          <div className="bg-scene-800 border border-white/10 rounded-lg p-3 space-y-2">
-            <p className="text-xs text-white/70">¿Cerrar sesión?</p>
+          <div className="liquid-glass-well rounded-xl p-3 space-y-2">
+            <p className="text-xs text-white/75">¿Cerrar sesión?</p>
             <div className="flex gap-2">
               <button
                 onClick={() => setConfirmLogout(false)}
-                className="flex-1 bg-scene-700 text-white/60 py-1.5 rounded-md text-xs hover:bg-scene-600 transition-colors"
+                className="flex-1 liquid-pill text-white/75 py-1.5 rounded-lg text-xs"
               >
                 Cancelar
               </button>
               <button
                 onClick={handleLogout}
-                className="flex-1 bg-red-500/20 text-red-400 py-1.5 rounded-md text-xs hover:bg-red-500/30 transition-colors font-medium"
+                className="flex-1 btn-liquid-primary py-1.5 rounded-lg text-xs"
               >
                 Salir
               </button>
@@ -111,9 +110,8 @@ export default function AdminSidebar({ mobileOpen = false, onClose }: Props) {
         ) : (
           <button
             onClick={() => setConfirmLogout(true)}
-            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-white/50 hover:bg-white/5 hover:text-red-400 transition-all"
+            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-white/60 hover:bg-red-500/10 hover:text-red-300 transition-all"
           >
-            <span className="text-base">🚪</span>
             Cerrar Sesión
           </button>
         )}
@@ -123,29 +121,29 @@ export default function AdminSidebar({ mobileOpen = false, onClose }: Props) {
 
   return (
     <>
-      <aside className="hidden md:flex w-64 bg-scene-900 border-r border-white/5 p-4 flex-col min-h-screen sticky top-0 self-start">
+      <aside className="hidden md:flex w-64 liquid-glass border-r border-white/15 p-4 flex-col min-h-screen sticky top-0 self-start">
         {content}
       </aside>
 
       {mobileOpen && (
         <div className="md:hidden fixed inset-0 z-50 flex">
           <div
-            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+            className="absolute inset-0 modal-overlay"
             onClick={onClose}
           />
-          <aside className="relative w-72 max-w-[85vw] bg-scene-900 border-r border-white/5 p-4 flex flex-col h-full overflow-y-auto">
+          <aside className="relative w-72 max-w-[85vw] liquid-glass-elevated border-r border-white/20 p-4 flex flex-col h-full overflow-y-auto">
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 text-white/40 hover:text-white transition-colors"
+              className="absolute top-4 right-4 liquid-pill w-8 h-8 rounded-full flex items-center justify-center text-white/70 hover:text-white"
               aria-label="Cerrar menú"
             >
               <svg
-                width="20"
-                height="20"
+                width="16"
+                height="16"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >

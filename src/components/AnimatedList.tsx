@@ -8,23 +8,27 @@ const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : us
 
 const THEMES = {
   dark: {
-    "--al-frame": "rgba(10, 10, 10, 0.82)",
-    "--al-frame-edge": "rgba(255, 255, 255, 0.07)",
-    "--al-frame-highlight": "rgba(255, 255, 255, 0.06)",
-    "--al-frame-shadow": "0 24px 48px -24px rgba(0, 0, 0, 0.9), 0 8px 20px -10px rgba(0, 0, 0, 0.6)",
-    "--al-tile": "linear-gradient(180deg, #161616 0%, #0d0d0d 100%)",
-    "--al-tile-edge": "rgba(255, 255, 255, 0.06)",
-    "--al-tile-highlight": "rgba(255, 255, 255, 0.08)",
-    "--al-tile-shadow": "0 4px 10px -4px rgba(0, 0, 0, 0.7)",
-    "--al-well": "rgba(255, 255, 255, 0.07)",
-    "--al-ink": "#ffffff",
-    "--al-muted": "rgba(255, 255, 255, 0.5)",
-    "--al-thumb": "rgba(239, 68, 68, 0.35)",
-    "--al-ring": "rgba(239, 68, 68, 0.55)",
-    "--al-ring-fill": "rgba(239, 68, 68, 0.06)",
-    "--al-hover": "brightness(1.25)",
-    "--al-press": "brightness(0.8)",
-    "--al-active": "brightness(1.15)",
+    "--al-frame":
+      "linear-gradient(145deg, rgba(255, 255, 255, 0.1) 0%, rgba(16, 16, 24, 0.36) 48%, rgba(10, 10, 16, 0.48) 100%)",
+    "--al-frame-edge": "rgba(255, 255, 255, 0.18)",
+    "--al-frame-highlight": "rgba(255, 255, 255, 0.36)",
+    "--al-frame-shadow":
+      "0 24px 56px -18px rgba(0, 0, 0, 0.78), 0 8px 20px -10px rgba(0, 0, 0, 0.5)",
+    "--al-tile":
+      "linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(12, 12, 20, 0.42) 100%)",
+    "--al-tile-edge": "rgba(255, 255, 255, 0.14)",
+    "--al-tile-highlight": "rgba(255, 255, 255, 0.28)",
+    "--al-tile-shadow": "0 8px 22px -8px rgba(0, 0, 0, 0.55)",
+    "--al-well": "rgba(255, 255, 255, 0.09)",
+    "--al-ink": "#f5f5f7",
+    "--al-muted": "rgba(255, 255, 255, 0.58)",
+    "--al-thumb": "rgba(248, 113, 113, 0.45)",
+    "--al-ring": "rgba(252, 165, 165, 0.62)",
+    "--al-ring-fill":
+      "linear-gradient(145deg, rgba(251, 113, 133, 0.14) 0%, rgba(239, 68, 68, 0.04) 100%)",
+    "--al-hover": "brightness(1.14)",
+    "--al-press": "brightness(0.88)",
+    "--al-active": "brightness(1.08)",
   },
   light: {
     "--al-frame": "rgba(240, 240, 243, 0.8)",

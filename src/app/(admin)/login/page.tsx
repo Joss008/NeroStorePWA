@@ -37,33 +37,50 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-scene-950 bg-grid flex items-center justify-center p-4">
+    <div className="min-h-screen flex items-center justify-center p-4 sm:p-6">
       <div className="max-w-md w-full">
-        <Link href="/dashboard" className="inline-flex items-center gap-2 mb-8 group">
-          <img src="/admin/logo.png" alt="PWA Blox" className="h-[78px] w-auto" />
-        </Link>
+        <div className="flex justify-center mb-7">
+          <Link href="/dashboard" className="inline-flex items-center gap-2 group">
+            <img
+              src="/admin/logo.png"
+              alt="PWA Blox"
+              className="h-[74px] w-auto drop-shadow-[0_10px_24px_rgba(239,68,68,0.28)] transition-transform duration-300 group-hover:scale-[1.03]"
+            />
+          </Link>
+        </div>
 
-        <div
-          className="bg-scene-900 border border-white/10 rounded-2xl p-8 glow-red"
-          style={{ animation: "fade-in-up 0.3s ease-out" }}
-        >
-          <div className="w-14 h-14 rounded-full bg-accent/10 border border-accent/30 flex items-center justify-center mx-auto mb-5">
-            <span className="text-2xl">🔐</span>
+        <div className="liquid-glass-elevated rounded-3xl p-7 sm:p-9 animate-fade-in-up">
+          <div className="w-14 h-14 rounded-2xl liquid-glass-ruby flex items-center justify-center mx-auto mb-5 text-accent-light">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="11" width="18" height="11" rx="2.5" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
           </div>
-          <h1
-            className="text-2xl font-bold text-white text-center mb-2"
-            style={{ fontFamily: "var(--font-cormorant)" }}
-          >
+
+          <h1 className="text-2xl font-bold text-white text-center mb-1.5 font-heading">
             Acceso Administrativo
           </h1>
-          <p className="text-white/40 text-xs text-center mb-6">
+          <p className="text-white/55 text-xs sm:text-sm text-center mb-7">
             Ingresa la contraseña para continuar
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="label-base">Contraseña</label>
+              <label htmlFor="admin-password" className="label-base">
+                Contraseña
+              </label>
               <input
+                id="admin-password"
                 type="password"
                 value={password}
                 onChange={(e) => {
@@ -71,29 +88,33 @@ export default function LoginPage() {
                   setError("");
                 }}
                 placeholder="••••••••"
-                className="input-base"
+                className="liquid-input"
                 autoFocus
               />
-              {error && <p className="text-red-400 text-xs mt-1.5">{error}</p>}
+              {error && (
+                <p role="alert" className="text-red-300 text-xs mt-2 font-medium">
+                  {error}
+                </p>
+              )}
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="w-full bg-accent text-white py-3 rounded-full font-semibold text-sm hover:bg-accent-light transition-colors disabled:opacity-50 glow-red"
+              className="w-full btn-liquid-primary py-3.5 text-sm mt-1"
             >
               {submitting ? "Verificando..." : "Ingresar"}
             </button>
           </form>
 
-          <div className="mt-6 pt-6 border-t border-white/5">
-            <p className="text-white/30 text-xs text-center">
+          <div className="mt-7 pt-5 border-t border-white/10">
+            <p className="text-white/45 text-xs text-center leading-relaxed">
               Sesión expira en 8 horas. Por seguridad, no compartas la contraseña.
             </p>
           </div>
         </div>
 
-        <p className="text-center mt-6 text-white/30 text-xs">
+        <p className="text-center mt-6 text-white/45 text-xs">
           Esta PWA alimenta el catálogo público en tiempo real.
         </p>
       </div>

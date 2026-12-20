@@ -12,7 +12,13 @@ import {
 import { formatCurrency } from "@/lib/format";
 import type { Currency } from "@/lib/products";
 
-const STATUSES: Array<Order["status"] | "ALL"> = ["ALL", "pending", "confirmed", "delivered", "cancelled"];
+const STATUSES: Array<Order["status"] | "ALL"> = [
+  "ALL",
+  "pending",
+  "confirmed",
+  "delivered",
+  "cancelled",
+];
 
 export default function PedidosPage() {
   const [orders, setOrders] = useState<Order[]>([]);
@@ -80,29 +86,41 @@ export default function PedidosPage() {
   };
 
   return (
-    <div>
-      <div className="flex items-center gap-4 mb-8">
-        <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center border border-accent/30">
-          <span className="text-xl">📋</span>
+    <div className="animate-fade-in-up">
+      <div className="flex items-center gap-4 mb-7">
+        <div className="w-12 h-12 liquid-glass-ruby rounded-2xl flex items-center justify-center text-accent-light shrink-0">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+            <rect x="9" y="3" width="6" height="4" rx="1" />
+            <path d="M9 12h6M9 16h4" />
+          </svg>
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-white">
-            Pedidos
-          </h1>
-          <p className="text-sm text-white/40">Gestiona los pedidos de los clientes</p>
+          <h1 className="text-2xl font-bold text-white font-heading">Pedidos</h1>
+          <p className="text-sm text-white/55">Gestiona los pedidos de los clientes</p>
         </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+      <div className="liquid-glass rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3.5 mb-6">
         <div className="flex flex-wrap gap-2">
           {STATUSES.map((s) => (
             <button
               key={s}
               onClick={() => setFilter(s)}
-              className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold tabular-nums transition-all ${
                 filter === s
-                  ? "bg-accent text-white glow-red"
-                  : "bg-scene-900 text-white/60 border border-white/10 hover:border-accent/30"
+                  ? "btn-liquid-primary"
+                  : "liquid-pill text-white/70 hover:text-white"
               }`}
             >
               {s === "ALL" ? "Todos" : statusLabels[s]} ({filterCounts[s]})
@@ -116,10 +134,10 @@ export default function PedidosPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Buscar por código, nombre o teléfono..."
-            className="w-full bg-scene-900 border border-white/10 rounded-full pl-9 pr-4 py-2 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-accent/50 transition-colors"
+            className="liquid-input !rounded-full pl-9 pr-4 py-2 text-xs"
           />
           <svg
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30"
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none"
             width="14"
             height="14"
             viewBox="0 0 24 24"
@@ -137,19 +155,23 @@ export default function PedidosPage() {
 
       {lightbox && (
         <div
-          className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 cursor-zoom-out"
+          className="fixed inset-0 z-50 modal-overlay flex items-center justify-center p-4 cursor-zoom-out animate-fade-in-up"
           onClick={() => setLightbox(null)}
         >
-          <img
-            src={lightbox}
-            alt="Comprobante de pago"
-            className="max-h-[85vh] max-w-full rounded-xl shadow-2xl"
+          <div
+            className="liquid-glass-elevated p-2 rounded-2xl max-w-full"
             onClick={(e) => e.stopPropagation()}
-          />
+          >
+            <img
+              src={lightbox}
+              alt="Comprobante de pago"
+              className="max-h-[82vh] max-w-full rounded-xl"
+            />
+          </div>
           <button
             onClick={() => setLightbox(null)}
-            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl flex items-center justify-center transition-colors"
-            aria-label="Cerrar"
+            className="absolute top-5 right-5 w-10 h-10 rounded-full liquid-glass-elevated text-white/80 hover:text-white text-base flex items-center justify-center transition-colors"
+            aria-label="Cerrar vista previa"
           >
             ✕
           </button>
@@ -157,14 +179,26 @@ export default function PedidosPage() {
       )}
 
       {filtered.length === 0 ? (
-        <div className="bg-scene-900 border border-white/5 rounded-2xl p-12 text-center">
-          <div className="w-16 h-16 rounded-full bg-scene-800 flex items-center justify-center mx-auto mb-4 text-3xl">
-            📋
+        <div className="liquid-glass rounded-3xl p-12 text-center">
+          <div className="w-16 h-16 rounded-2xl liquid-glass-well flex items-center justify-center mx-auto mb-4 text-white/60">
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+              <rect x="9" y="3" width="6" height="4" rx="1" />
+            </svg>
           </div>
-          <p className="text-white/60 mb-2 text-lg">
+          <p className="text-white/85 font-semibold mb-1.5 text-lg font-heading">
             {orders.length === 0 ? "No hay pedidos aún" : "No hay pedidos con ese filtro"}
           </p>
-          <p className="text-white/40 text-sm">
+          <p className="text-white/50 text-sm">
             Los pedidos aparecerán aquí cuando los clientes los envíen
           </p>
         </div>
@@ -198,32 +232,29 @@ function OrderRow({ order, expanded, onToggle, onStatusChange, onOpenReceipt }: 
   const totals = order.totalsByCurrency || {};
 
   return (
-    <div className="bg-scene-900 border border-white/5 hover:border-accent/20 rounded-2xl overflow-hidden transition-colors">
+    <div className="liquid-glass liquid-glass-interactive rounded-2xl overflow-hidden">
       <div
-        className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 sm:px-5 py-3.5 sm:py-4 cursor-pointer hover:bg-white/[0.02] transition-colors"
+        className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 sm:px-5 py-3.5 sm:py-4 cursor-pointer hover:bg-white/[0.03] transition-colors"
         onClick={onToggle}
       >
         <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-          <span
-            className="font-mono font-bold text-accent text-sm whitespace-nowrap"
-            style={{ fontFamily: "var(--font-cormorant)" }}
-          >
+          <span className="font-mono font-bold text-accent-light text-sm whitespace-nowrap px-2.5 py-1 rounded-lg bg-accent/10 border border-accent/25">
             {order.code}
           </span>
           <div className="min-w-0">
-            <p className="font-medium text-white text-sm truncate">{order.user.name}</p>
-            <p className="text-xs text-white/40 truncate">
+            <p className="font-semibold text-white text-sm truncate">{order.user.name}</p>
+            <p className="text-xs text-white/50 truncate tabular-nums">
               {order.user.countryFlag || ""} {order.user.countryCode || ""} {order.user.phone}
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
+        <div className="flex items-center gap-2.5 sm:gap-3.5 flex-wrap">
           <div className="text-right hidden sm:block">
-            <p className="text-xs text-white/40">{order.items.length} items</p>
-            <p className="text-xs text-white/40">{formatOrderDate(order.createdAt)}</p>
+            <p className="text-xs text-white/55 tabular-nums">{order.items.length} items</p>
+            <p className="text-xs text-white/45">{formatOrderDate(order.createdAt)}</p>
           </div>
           <span
-            className={`text-[10px] font-medium tracking-wider uppercase px-2.5 py-1 rounded-full border ${statusColors[order.status]}`}
+            className={`text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full border backdrop-blur-md ${statusColors[order.status]}`}
           >
             {statusLabels[order.status]}
           </span>
@@ -231,19 +262,19 @@ function OrderRow({ order, expanded, onToggle, onStatusChange, onOpenReceipt }: 
             value={order.status}
             onClick={(e) => e.stopPropagation()}
             onChange={(e) => onStatusChange(e.target.value as Order["status"])}
-            className="bg-scene-950 border border-white/10 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:border-accent transition-colors"
+            className="liquid-glass-well rounded-xl px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-accent-light transition-colors cursor-pointer"
           >
             <option value="pending">Pendiente</option>
             <option value="confirmed">Confirmado</option>
             <option value="delivered">Entregado</option>
             <option value="cancelled">Cancelado</option>
           </select>
-          <span className="text-white/30 text-xs">{expanded ? "▲" : "▼"}</span>
+          <span className="text-white/45 text-xs w-5 text-center">{expanded ? "▲" : "▼"}</span>
         </div>
       </div>
 
       {expanded && (
-        <div className="border-t border-white/5 px-4 sm:px-5 py-4 sm:py-5 space-y-4 sm:space-y-5 bg-scene-950/30">
+        <div className="border-t border-white/10 px-4 sm:px-5 py-4 sm:py-5 space-y-4 sm:space-y-5 bg-black/20">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
             <InfoBox label="Cliente" value={order.user.name} />
             <InfoBox
@@ -251,20 +282,20 @@ function OrderRow({ order, expanded, onToggle, onStatusChange, onOpenReceipt }: 
               value={`${order.user.countryFlag || ""} ${order.user.countryCode || ""} ${order.user.phone}`.trim()}
             />
             <InfoBox label="Items" value={`${order.items.length}`} />
-            <div className="bg-scene-900 border border-white/5 rounded-xl p-3">
-              <p className="text-[10px] font-medium tracking-wider uppercase text-white/40 mb-1">
+            <div className="liquid-glass-well rounded-xl p-3">
+              <p className="text-[10px] font-medium tracking-wider uppercase text-white/50 mb-1">
                 Total
               </p>
-              <div className="space-y-0.5">
+              <div className="space-y-0.5 tabular-nums">
                 {(Object.entries(totals) as [Currency, number][])
                   .filter(([, v]) => v > 0)
                   .map(([c, v]) => (
-                    <p key={c} className="text-sm text-accent font-bold">
+                    <p key={c} className="text-sm text-accent-light font-bold">
                       {formatCurrency(v, c)}
                     </p>
                   ))}
                 {Object.values(totals).every((v) => !v) && (
-                  <p className="text-sm text-accent font-bold">
+                  <p className="text-sm text-accent-light font-bold">
                     {formatCurrency(order.total, order.currency as Currency)}
                   </p>
                 )}
@@ -273,46 +304,46 @@ function OrderRow({ order, expanded, onToggle, onStatusChange, onOpenReceipt }: 
           </div>
 
           <div>
-            <h4 className="text-xs font-medium tracking-wider uppercase text-accent mb-3">
+            <h4 className="text-xs font-semibold tracking-wider uppercase text-accent-light mb-3">
               Items del pedido
             </h4>
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               {order.items.map((item, idx) => (
-                <div key={idx} className="bg-scene-900 border border-white/5 rounded-xl p-4">
-                  <div className="flex items-start justify-between gap-3 mb-2">
+                <div key={idx} className="liquid-glass-well rounded-xl p-4">
+                  <div className="flex items-start justify-between gap-3 mb-1">
                     <div>
-                      <p className="font-medium text-white text-sm">{item.productName}</p>
-                      <div className="flex items-center gap-1.5 mt-1 flex-wrap">
-                        <span className="inline-block text-[10px] font-medium tracking-wider uppercase px-2 py-0.5 rounded-full bg-accent/10 text-accent border border-accent/20">
+                      <p className="font-semibold text-white text-sm">{item.productName}</p>
+                      <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
+                        <span className="inline-block text-[10px] font-semibold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-accent/15 text-accent-light border border-accent/30">
                           {item.category}
                         </span>
-                        <span className="inline-block text-[10px] font-medium tracking-wider uppercase px-2 py-0.5 rounded-full bg-scene-800 text-white/60 border border-white/10">
+                        <span className="inline-block text-[10px] font-medium tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-white/[0.08] text-white/75 border border-white/15">
                           {item.currency}
                         </span>
                         {item.mode && (
                           <span
-                            className={`inline-block text-[10px] font-medium tracking-wider uppercase px-2 py-0.5 rounded-full border ${
+                            className={`inline-block text-[10px] font-semibold tracking-wider uppercase px-2.5 py-0.5 rounded-full border ${
                               item.mode === "permanente"
-                                ? "bg-green-500/10 text-green-400 border-green-500/30"
-                                : "bg-orange-500/10 text-orange-400 border-orange-500/30"
+                                ? "bg-emerald-500/15 text-emerald-300 border-emerald-400/30"
+                                : "bg-amber-500/15 text-amber-300 border-amber-400/30"
                             }`}
                           >
-                            {item.mode === "permanente" ? "♾️ Permanente" : "🕐 Físico"}
+                            {item.mode === "permanente" ? "Permanente" : "Físico"}
                           </span>
                         )}
                       </div>
                     </div>
-                    <div className="text-right text-sm">
-                      <p className="text-white">
+                    <div className="text-right text-sm tabular-nums">
+                      <p className="text-white/85">
                         {item.quantity}× {formatCurrency(item.price, item.currency)}
                       </p>
-                      <p className="text-accent font-bold">
+                      <p className="text-accent-light font-bold">
                         {formatCurrency(item.subtotal, item.currency)}
                       </p>
                     </div>
                   </div>
                   {item.notes && (
-                    <p className="text-xs text-white/50 mt-2 border-l-2 border-accent/30 pl-3">
+                    <p className="text-xs text-white/60 mt-2.5 pt-2 border-t border-white/10">
                       {item.notes}
                     </p>
                   )}
@@ -324,13 +355,15 @@ function OrderRow({ order, expanded, onToggle, onStatusChange, onOpenReceipt }: 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <InfoBox
               label="Método de Pago"
-              value={order.paymentMethod.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())}
+              value={order.paymentMethod
+                .replace(/-/g, " ")
+                .replace(/\b\w/g, (c) => c.toUpperCase())}
             />
             <InfoBox label="Fecha" value={formatOrderDate(order.createdAt)} />
           </div>
 
           <div>
-            <h4 className="text-xs font-medium tracking-wider uppercase text-accent mb-3">
+            <h4 className="text-xs font-semibold tracking-wider uppercase text-accent-light mb-3">
               Comprobante de pago
             </h4>
             {order.receiptImageData ? (
@@ -338,26 +371,28 @@ function OrderRow({ order, expanded, onToggle, onStatusChange, onOpenReceipt }: 
                 <button
                   type="button"
                   onClick={() => onOpenReceipt(order.receiptImageData!)}
-                  className="group relative w-20 h-20 rounded-xl overflow-hidden border border-white/10 hover:border-accent/50 transition-all cursor-zoom-in flex-shrink-0"
+                  className="group relative w-20 h-20 rounded-xl overflow-hidden border border-white/20 hover:border-accent-light transition-all cursor-zoom-in flex-shrink-0 shadow-lg"
                   title="Click para ampliar"
                 >
                   <img
                     src={order.receiptImageData}
                     alt="Comprobante de pago"
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform"
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                   />
-                  <span className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center">
-                    <span className="opacity-0 group-hover:opacity-100 text-white text-xs">🔍 Ampliar</span>
+                  <span className="absolute inset-0 bg-black/0 group-hover:bg-black/45 transition-colors flex items-center justify-center">
+                    <span className="opacity-0 group-hover:opacity-100 text-white text-[11px] font-semibold">
+                      Ampliar
+                    </span>
                   </span>
                 </button>
-                <p className="text-xs text-white/40">
+                <p className="text-xs text-white/55 leading-relaxed">
                   Imagen adjunta por el cliente.
                   <br />
-                  Click para ampliar y validar el pago.
+                  Haz clic para ampliar y validar el pago.
                 </p>
               </div>
             ) : (
-              <p className="text-sm text-white/40 bg-scene-900 border border-white/5 rounded-xl px-4 py-3">
+              <p className="text-sm text-white/50 liquid-glass-well rounded-xl px-4 py-3">
                 Sin comprobante adjunto
               </p>
             )}
@@ -365,10 +400,10 @@ function OrderRow({ order, expanded, onToggle, onStatusChange, onOpenReceipt }: 
 
           {order.notes && (
             <div>
-              <h4 className="text-xs font-medium tracking-wider uppercase text-accent mb-2">
+              <h4 className="text-xs font-semibold tracking-wider uppercase text-accent-light mb-2">
                 Notas del pedido
               </h4>
-              <p className="text-sm text-white/70 bg-scene-900 border border-white/5 rounded-xl p-4">
+              <p className="text-sm text-white/75 liquid-glass-well rounded-xl p-4">
                 {order.notes}
               </p>
             </div>
@@ -381,11 +416,13 @@ function OrderRow({ order, expanded, onToggle, onStatusChange, onOpenReceipt }: 
 
 function InfoBox({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   return (
-    <div className="bg-scene-900 border border-white/5 rounded-xl p-3">
-      <p className="text-[10px] font-medium tracking-wider uppercase text-white/40 mb-1">
+    <div className="liquid-glass-well rounded-xl p-3">
+      <p className="text-[10px] font-medium tracking-wider uppercase text-white/50 mb-1">
         {label}
       </p>
-      <p className={`text-sm ${accent ? "text-accent font-bold" : "text-white"}`}>{value}</p>
+      <p className={`text-sm truncate ${accent ? "text-accent-light font-bold" : "text-white"}`}>
+        {value}
+      </p>
     </div>
   );
 }

@@ -51,38 +51,51 @@ export default function InstallPrompt() {
   if (!showPrompt || dismissed) return null;
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 sm:w-80 z-50 animate-fade-in-up">
-      <div className="bg-scene-900 border border-accent/30 rounded-2xl p-4 shadow-2xl glow-red">
-        <div className="flex items-start gap-3 mb-3">
-          <div className="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center flex-shrink-0">
-            <span className="text-xl">📱</span>
+    <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 sm:w-84 z-50 animate-fade-in-up">
+      <div className="liquid-glass-elevated rounded-3xl p-4 sm:p-5">
+        <div className="flex items-start gap-3.5 mb-4">
+          <div className="w-11 h-11 rounded-2xl liquid-glass-ruby flex items-center justify-center flex-shrink-0 text-accent-light">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="5" y="2" width="14" height="20" rx="3" />
+              <line x1="12" y1="18" x2="12.01" y2="18" />
+            </svg>
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-white font-semibold text-sm">Instala Page Blox</p>
-            <p className="text-white/50 text-xs mt-0.5">
-              Acceso rápido desde tu pantalla de inicio
+            <p className="text-white font-semibold text-sm tracking-tight">Instala PWA Blox</p>
+            <p className="text-white/60 text-xs mt-0.5 leading-relaxed">
+              Acceso instantáneo desde tu pantalla de inicio
             </p>
           </div>
           <button
             onClick={handleDismiss}
-            className="text-white/30 hover:text-white text-lg leading-none -mt-1"
-            aria-label="Cerrar"
+            className="liquid-pill w-7 h-7 rounded-full flex items-center justify-center text-white/60 hover:text-white text-sm leading-none shrink-0"
+            aria-label="Cerrar aviso de instalación"
           >
             ×
           </button>
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-2.5">
           <button
             onClick={handleDismiss}
-            className="flex-1 bg-scene-800 text-white/60 py-2 rounded-lg text-xs font-medium hover:bg-scene-700 transition-colors"
+            className="flex-1 liquid-pill text-white/75 hover:text-white py-2.5 rounded-full text-xs font-medium"
           >
             Ahora no
           </button>
           <button
             onClick={handleInstall}
-            className="flex-1 bg-accent text-white py-2 rounded-lg text-xs font-semibold hover:bg-accent-light transition-colors glow-red"
+            className="flex-1 btn-liquid-primary py-2.5 rounded-full text-xs"
           >
-            Instalar
+            Instalar App
           </button>
         </div>
       </div>
